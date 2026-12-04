@@ -293,11 +293,10 @@ section{position:relative}
 .quote cite{font-style:normal;color:var(--muted);font-size:14px}
 .listed{display:flex;justify-content:center;align-items:center;gap:14px 18px;margin-top:64px;flex-wrap:wrap}
 .listed .caps{font-size:12px;color:var(--muted);margin-right:6px}
-.ota{text-decoration:none;display:inline-flex;align-items:center;gap:12px;background:#FFFDFB;border:1px solid var(--line);border-radius:999px;padding:13px 24px;color:var(--ink);transition:transform .25s,box-shadow .25s}
-.ota b{font:600 17px/1 var(--sans);letter-spacing:-.01em}
-.ota span{font-size:13px;color:var(--muted)}
-.ota img{height:22px;width:auto;display:block}
+.ota{text-decoration:none;display:inline-flex;align-items:center;justify-content:center;width:210px;height:68px;background:#FFFDFB;border:1px solid var(--line);border-radius:999px;transition:transform .25s,box-shadow .25s}
+.ota img{max-width:140px;max-height:38px;width:auto;height:auto;display:block}
 a.ota:hover{transform:translateY(-2px);box-shadow:0 10px 24px -14px rgba(59,39,33,.45)}
+@media (max-width:640px){.listed .caps{flex-basis:100%;text-align:center;margin:0}.ota{width:150px;height:56px}.ota img{max-width:104px;max-height:30px}}
 
 /* visit */
 .visit .label{color:#E9C9B2}
@@ -645,11 +644,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
         <blockquote class="quote rv"><p>"A great combination of wonderful decoration and comfortable bedrooms."</p><cite>M. Showkat · Google</cite></blockquote>
         <blockquote class="quote rv"><p>"Excellent location. The staff was very cooperative and supportive."</p><cite>Farzana, Saudi Arabia · Booking.com</cite></blockquote>
       </div>
-      <!-- To show the official Booking.com and Agoda badges, drop their badge files in img/ and put an <img> inside each .ota link. -->
       <div class="listed rv">
         <span class="caps">Also listed on</span>
-        <a class="ota" href="https://www.booking.com/hotel/pk/atlas-islamabad.html" target="_blank" rel="noopener" data-track="booking-listing"><b>Booking.com</b><span>8.0 · 256 reviews</span></a>
-        <span class="ota"><b>Agoda</b></span>
+        <a class="ota" href="https://www.booking.com/hotel/pk/atlas-islamabad.html" target="_blank" rel="noopener" data-track="booking-listing"><img src="img/logo-booking.png" width="361" height="60" alt="Booking.com"></a>
+        <a class="ota" href="https://www.agoda.com/en-gb/atlas-hotel-h15915299/hotel/islamabad-pk.html" target="_blank" rel="noopener" data-track="agoda-listing"><img src="img/logo-agoda.png" width="188" height="96" alt="Agoda"></a>
       </div>
     </div>
   </section>

@@ -21,20 +21,31 @@ const PLACES = {
 function toKm(p) { return { x: (p.lon - HOTEL.lon) * KX, y: (p.lat - HOTEL.lat) * KY }; }
 function toWorld(km, h = 0) { return new THREE.Vector3(km.x - CENTER.x, h, -(km.y - CENTER.y)); }
 
-// Margalla Hills: rise north of a foothill line that runs WSW to ENE.
+// Sector grid: Islamabad's 2 km sectors, rotated 24 degrees. (u, v) in km, F-7 Markaz near (0, 0).
+const ANG = THREE.MathUtils.degToRad(24);
+const GC = Math.cos(ANG), GS = Math.sin(ANG);
+const G0 = { x: 0.1 * GC - 0.08 * GS, y: 0.1 * GS + 0.08 * GC };   // grid origin (km from hotel)
+function gridToKm(u, v) { return { x: G0.x + u * GC - v * GS, y: G0.y + u * GS + v * GC }; }
+function kmToGrid(p) { const dx = p.x - G0.x, dy = p.y - G0.y; return { u: dx * GC + dy * GS, v: -dx * GS + dy * GC }; }
+
+// Margalla Hills: rise north of a foothill line that runs WSW to ENE (pushed back around Faisal Mosque).
+function foot(xk) { return 1.5 + 0.22 * xk + 0.38 * Math.exp(-Math.pow((xk + 1.6) / 0.7, 2)); }
 function hillHeight(xk, yk) {
-  const foot = 1.5 + 0.22 * xk;
-  const t = yk - foot;
+  const t = yk - foot(xk);
   if (t <= 0) return 0;
   const rise = 1 - Math.exp(-t / 1.1);
   const ridges = 0.62 + 0.2 * Math.sin(xk * 1.25 + 0.4) + 0.12 * Math.sin(xk * 3.3 + 1.7)
                + 0.08 * Math.sin(t * 2.6 + xk * 0.9) + 0.05 * Math.sin(xk * 7.1 + t * 4.3);
   return rise * Math.max(ridges, 0.2) * EXAG;
 }
+// Shakarparian: the low wooded hill the Pakistan Monument stands on.
+const MONK = { x: (73.0682284 - HOTEL.lon) * KX, y: (33.6933346 - HOTEL.lat) * KY };
+function bumpHeight(xk, yk) { const d2 = (xk - MONK.x) ** 2 + (yk - MONK.y) ** 2; return 0.05 * Math.exp(-d2 / 0.35); }
+function groundHeight(xk, yk) { return hillHeight(xk, yk) + bumpHeight(xk, yk); }
 
 const C = {
   bg: 0xC1704F, ground: 0xD9946F, groundDk: 0xCB8160, hillLo: 0xB7684A, hillHi: 0x8C4630,
-  road: 0xFBE3D2, build: 0xF4E2D3, buildDk: 0xE7CDB8, marble: 0xFBF4EC, granite: 0xE2B9A0,
+  road: 0xFBE3D2, build: 0xF4E2D3, buildDk: 0xE7CDB8, marble: 0xFBF4EC, granite: 0xEFD5C6,
   ink: 0x3B2721, gold: 0xD9A86A, route: 0xFFF1E6,
 };
 
@@ -69,122 +80,260 @@ export function init(stage, opts = {}) {
   sun.shadow.bias = -0.0008;
   scene.add(sun);
 
-  // Terrain
+  // ---------- Ground plan, painted to a canvas and draped over the terrain ----------
   const W = 18, D = 14, SEG_W = 180, SEG_D = 140;
+  const P = {
+    ground: '#D9946F', belt: '#B58C60', park: '#AE8A5D', avenue: '#FBE3D2', road: '#F3CBB1',
+    street: '#E6AA86', plaza: '#EFC6AA', markaz: '#F4D3BC', label: 'rgba(253,240,231,0.62)',
+  };
+  const CW = stage.clientWidth < 700 ? 2048 : 3072, K = CW / W, CH = Math.round(D * K);
+  const cv = document.createElement('canvas'); cv.width = CW; cv.height = CH;
+  const ctx = cv.getContext('2d');
+  // km -> canvas px
+  const kpx = km => [(km.x - CENTER.x + W / 2) * K, (-(km.y - CENTER.y) + D / 2) * K];
+  const ox = kpx(G0);
+  const gridTf = () => ctx.setTransform(K * GC, -K * GS, -K * GS, -K * GC, ox[0], ox[1]);   // draw in (u, v)
+  ctx.fillStyle = P.ground; ctx.fillRect(0, 0, CW, CH);
+  // keep everything south of the foothills
+  ctx.save(); ctx.beginPath();
+  for (let wx = -W / 2 - 0.5; wx <= W / 2 + 0.5; wx += 0.1) {
+    const xk = wx + CENTER.x; const [px, py] = kpx({ x: xk, y: foot(xk) - 0.02 });
+    wx === -W / 2 - 0.5 ? ctx.moveTo(px, py) : ctx.lineTo(px, py);
+  }
+  ctx.lineTo(CW + 50, CH + 50); ctx.lineTo(-50, CH + 50); ctx.closePath(); ctx.clip();
+  gridTf();
+  const rect = (u0, v0, u1, v1, c) => { ctx.fillStyle = c; ctx.fillRect(Math.min(u0, u1), Math.min(v0, v1), Math.abs(u1 - u0), Math.abs(v1 - v0)); };
+  const disc = (u, v, r, c) => { ctx.fillStyle = c; ctx.beginPath(); ctx.arc(u, v, r, 0, Math.PI * 2); ctx.fill(); };
+  const at = key => kmToGrid(toKm(PLACES[key]));
+
+  // Sector list: i -> column (u = 2i), j -> row (v = 2j). Names follow the real grid (F-7 at 0,0).
+  const rows = { 1: 'E', 0: 'F', '-1': 'G', '-2': 'H', '-3': 'I' };
+  const sectors = [];
+  for (let j = -3; j <= 1; j++) for (let i = -4; i <= 2; i++) {
+    let kind = 'res';
+    if (i === 2) kind = j >= -1 ? 'gov' : null;           // F-5 / G-5: offices, parliament side
+    if (j === -2) kind = i <= 0 ? 'campus' : null;          // H row: universities, institutions
+    if (j === -3 && i > -1) kind = null;
+    if (kind) sectors.push({ i, j, kind, name: `${rows[j]}-${7 - i}` });
+  }
+  const MK = { u: 0.3, v: 0.17 };      // markaz half-size
+  const sub = s => [[1, 1], [-1, 1], [1, -1], [-1, -1]].map(([a, b]) => ({ su: a, sv: b, cu: 2 * s.i + a * 0.46, cv: 2 * s.j + b * 0.46 }));
+
+  for (const s of sectors) {
+    const cu = 2 * s.i, cvv = 2 * s.j;
+    rect(cu - 1, cvv - 1, cu + 1, cvv + 1, P.belt);                       // green belts round the sector
+    if (s.kind === 'res') {
+      rect(cu - 0.88, cvv - 0.88, cu + 0.88, cvv + 0.88, P.ground);
+      rect(cu - 0.06, cvv - 0.88, cu + 0.06, cvv + 0.88, P.belt);          // green strips on the two main roads
+      rect(cu - 0.88, cvv - 0.06, cu + 0.88, cvv + 0.06, P.belt);
+      rect(cu - 0.016, cvv - 0.9, cu + 0.016, cvv + 0.9, P.road);
+      rect(cu - 0.9, cvv - 0.016, cu + 0.9, cvv + 0.016, P.road);
+      for (const q of sub(s)) {                                          // sub-sector streets, market and park
+        for (let n = 0; n < 7; n++) {
+          const sv = cvv + q.sv * (0.115 + 0.11 * n);
+          rect(cu + q.su * 0.06, sv - 0.006, cu + q.su * 0.86, sv + 0.006, P.street);
+        }
+        for (const f of [0.36, 0.62]) rect(cu + q.su * f - 0.006, cvv + q.sv * 0.06, cu + q.su * f + 0.006, cvv + q.sv * 0.86, P.street);
+        rect(q.cu - 0.07, q.cv - 0.05, q.cu + 0.07, q.cv + 0.05, P.plaza);
+        rect(q.cu - 0.07, q.cv + q.sv * 0.05, q.cu + 0.07, q.cv + q.sv * 0.16, P.park);
+      }
+      rect(cu - MK.u - 0.03, cvv - MK.v - 0.03, cu + MK.u + 0.03, cvv + MK.v + 0.03, P.road);
+      rect(cu - MK.u, cvv - MK.v, cu + MK.u, cvv + MK.v, P.markaz);          // the Markaz in the middle
+    } else if (s.kind === 'campus') {
+      rect(cu - 0.88, cvv - 0.88, cu + 0.88, cvv + 0.88, P.park);
+      rect(cu - 0.016, cvv - 0.9, cu + 0.016, cvv + 0.9, P.road);
+      rect(cu - 0.9, cvv - 0.016, cu + 0.9, cvv + 0.016, P.road);
+    } else {
+      rect(cu - 0.88, cvv - 0.88, cu + 0.88, cvv + 0.88, P.ground);
+      rect(cu - 0.016, cvv - 0.9, cu + 0.016, cvv + 0.9, P.road);
+    }
+  }
+  // Avenues between sectors, then the named roads
+  for (let n = -9; n <= 7; n += 2) { rect(n - 0.022, -7.2, n + 0.022, 3.2, P.avenue); rect(-9.2, n - 0.022, 6.2, n + 0.022, P.avenue); }
+  rect(-0.95, -1.2, 3.75, -0.8, P.plaza);                                // Blue Area
+  rect(-9.2, -1.04, 7, -0.96, P.avenue);                                 // Jinnah Avenue
+  rect(-9.2, -3.035, 7, -2.965, P.avenue);                               // Kashmir Highway
+  rect(-1.03, -7.2, -0.97, 3.2, P.avenue);                               // Faisal Avenue
+  // Landmark grounds
+  const fa = at('fais'), mo = at('mon'), pa = at('parl');
+  disc(fa.u, fa.v, 0.42, P.park); rect(fa.u - 0.2, fa.v - 0.16, fa.u + 0.34, fa.v + 0.16, P.plaza);
+  disc(mo.u, mo.v, 0.95, P.park); disc(mo.u, mo.v, 0.16, P.plaza);
+  rect(pa.u - 0.42, pa.v - 0.34, pa.u + 0.42, pa.v + 0.34, P.park); rect(pa.u - 0.04, pa.v - 1.0, pa.u + 0.04, pa.v, P.avenue);
+  // Margalla Road along the foot of the hills
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.restore();
+  ctx.strokeStyle = P.avenue; ctx.lineWidth = 0.05 * K; ctx.beginPath();
+  for (let xk = -9; xk <= 11; xk += 0.1) { const [px, py] = kpx({ x: xk, y: foot(xk) - 0.07 }); xk === -9 ? ctx.moveTo(px, py) : ctx.lineTo(px, py); }
+  ctx.stroke();
+  // Sector names, set flat on the ground in a corner of each sector
+  ctx.save();
+  ctx.setTransform(K * GC, -K * GS, K * GS, K * GC, ox[0], ox[1]);        // (u, -v) so the text reads the right way
+  ctx.fillStyle = P.label; ctx.font = '500 0.2px Jost, sans-serif'; ctx.textBaseline = 'middle';
+  for (const s of sectors) {
+    const lu = 2 * s.i - 0.82, lv = 2 * s.j - 0.8, km = gridToKm(lu, lv);
+    if (hillHeight(km.x, km.y + 0.1) > 0) continue;
+    if (Math.hypot(lu - mo.u, lv - mo.v) < 1 || Math.hypot(lu - fa.u, lv - fa.v) < 0.5) continue;
+    ctx.fillText(s.name, lu, -lv);
+  }
+  ctx.restore();
+
+  const groundTex = new THREE.CanvasTexture(cv);
+  groundTex.colorSpace = THREE.SRGBColorSpace;
+  groundTex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+
+  // Terrain: vertex colours carry the hills (as a ratio over the painted ground colour)
   const geo = new THREE.PlaneGeometry(W, D, SEG_W, SEG_D);
   geo.rotateX(-Math.PI / 2);
   const pos = geo.attributes.position;
   const col = new Float32Array(pos.count * 3);
-  const cLo = new THREE.Color(C.ground), cDk = new THREE.Color(C.groundDk);
+  const gC = new THREE.Color(P.ground);
   const hLo = new THREE.Color(C.hillLo), hHi = new THREE.Color(C.hillHi), tmp = new THREE.Color();
   for (let i = 0; i < pos.count; i++) {
     const wx = pos.getX(i), wz = pos.getZ(i);
     const xk = wx + CENTER.x, yk = -wz + CENTER.y;
     const h = hillHeight(xk, yk);
-    pos.setY(i, h);
-    if (h > 0.001) tmp.copy(hLo).lerp(hHi, Math.min(h / (0.8 * EXAG), 1));
-    else tmp.copy(cLo).lerp(cDk, 0.5 + 0.5 * Math.sin(xk * 2.1) * Math.sin(yk * 1.7));
+    pos.setY(i, h + bumpHeight(xk, yk));
+    if (h > 0.001) {
+      tmp.copy(hLo).lerp(hHi, Math.min(h / (0.8 * EXAG), 1));
+      tmp.setRGB(Math.min(tmp.r / gC.r, 1), Math.min(tmp.g / gC.g, 1), Math.min(tmp.b / gC.b, 1));
+    } else tmp.setRGB(1, 1, 1);
     col[i * 3] = tmp.r; col[i * 3 + 1] = tmp.g; col[i * 3 + 2] = tmp.b;
   }
   geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
   geo.computeVertexNormals();
-  const terrain = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.95, flatShading: true }));
+  const terrain = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ vertexColors: true, map: groundTex, roughness: 0.95, flatShading: true }));
   terrain.receiveShadow = true;
   scene.add(terrain);
 
-  // Roads: sector grid (about 2 km squares, rotated like the city), Jinnah Avenue, Margalla Road
-  const ang = THREE.MathUtils.degToRad(33);
-  const ux = new THREE.Vector2(Math.cos(ang), Math.sin(ang)), uy = new THREE.Vector2(-Math.sin(ang), Math.cos(ang));
-  const roadPts = [];
-  const origin = toKm(PLACES.cent);
-  for (let k = -5; k <= 5; k++) {
-    for (const [a, b] of [[ux, uy], [uy, ux]]) {
-      for (let s = -9; s < 9; s += 0.25) {
-        const p1 = { x: origin.x + a.x * s + b.x * k * 2, y: origin.y + a.y * s + b.y * k * 2 };
-        const p2 = { x: origin.x + a.x * (s + 0.25) + b.x * k * 2, y: origin.y + a.y * (s + 0.25) + b.y * k * 2 };
-        if (hillHeight(p1.x, p1.y) > 0 || hillHeight(p2.x, p2.y) > 0) continue;
-        roadPts.push(toWorld(p1, 0.004), toWorld(p2, 0.004));
+  // ---------- Buildings, laid out on the same plan ----------
+  const ang = ANG;
+  const boxGeo = new THREE.BoxGeometry(1, 1, 1); boxGeo.translate(0, 0.5, 0);
+  const MAXB = 22000;
+  const blocks = new THREE.InstancedMesh(boxGeo, new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.8 }), MAXB);
+  blocks.receiveShadow = true;
+  const tall = new THREE.InstancedMesh(boxGeo, new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.7 }), 900);
+  tall.castShadow = true; tall.receiveShadow = true;
+  const m4 = new THREE.Matrix4(), q = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), ang);
+  const sc = new THREE.Vector3(), pv = new THREE.Vector3(), bc = new THREE.Color();
+  const cA = new THREE.Color(C.build), cB = new THREE.Color(C.buildDk);
+  let rnd = 7; const rand = () => (rnd = (rnd * 16807) % 2147483647) / 2147483647;
+  const keep = [['hotel', 0.08], ['safa', 0.07], ['cent', 0.14], ['fais', 0.45], ['mon', 1.0], ['parl', 0.5], ['dam', 0.2]].map(([k, r]) => ({ ...at(k), r }));
+  function put(mesh, u, v, w, d, h) {
+    if (mesh.count >= mesh.instanceMatrix.count) return;
+    const km = gridToKm(u, v);
+    if (Math.abs(km.x - CENTER.x) > W / 2 - 0.1 || Math.abs(km.y - CENTER.y) > D / 2 - 0.1) return;
+    if (hillHeight(km.x, km.y) > 0 || hillHeight(km.x, km.y + 0.04) > 0) return;
+    if (keep.some(k => Math.hypot(k.u - u, k.v - v) < k.r)) return;
+    pv.copy(toWorld(km)); sc.set(w, h, d); m4.compose(pv, q, sc);
+    mesh.setMatrixAt(mesh.count, m4);
+    mesh.setColorAt(mesh.count, bc.copy(cA).lerp(cB, rand()));
+    mesh.count++;
+  }
+  blocks.count = 0; tall.count = 0;
+  for (const s of sectors) {
+    const cu = 2 * s.i, cvv = 2 * s.j;
+    if (s.kind === 'res') {
+      for (const qd of sub(s)) {
+        // houses on both sides of each street
+        for (let n = 0; n < 7; n++) {
+          const sv = cvv + qd.sv * (0.115 + 0.11 * n);
+          for (const side of [-1, 1]) for (let p = 0.09; p < 0.85; p += 0.042) {
+            const u = cu + qd.su * p, v = sv + side * 0.03;
+            if (Math.abs(u - qd.cu) < 0.085 && (v - qd.cv) * qd.sv > -0.07 && (v - qd.cv) * qd.sv < 0.18) continue;   // market + park
+            if (Math.abs(u - cu) < MK.u + 0.06 && Math.abs(v - cvv) < MK.v + 0.06) continue;                         // markaz
+            if ([0.36, 0.62].some(f => Math.abs(p - f) < 0.02)) continue;                                             // cross streets
+            if (rand() < 0.08) continue;                                                                               // empty plots
+            put(blocks, u, v, 0.03, 0.034, 0.008 + rand() * 0.008);
+          }
+        }
+        // sub-sector market: a short row of shops
+        for (let m = -0.05; m <= 0.051; m += 0.025) put(blocks, qd.cu + m, qd.cv - qd.sv * 0.02, 0.022, 0.04, 0.016);
       }
+      // the Markaz: a ring of bigger commercial blocks round the central parking
+      for (let u = -MK.u + 0.03; u <= MK.u - 0.03; u += 0.06) for (const v of [-MK.v + 0.035, MK.v - 0.035]) put(tall, cu + u, cvv + v, 0.05, 0.05, 0.022 + rand() * 0.03);
+      for (const u of [-MK.u + 0.03, MK.u - 0.03]) for (let v = -MK.v + 0.1; v <= MK.v - 0.1; v += 0.06) put(tall, cu + u, cvv + v, 0.05, 0.05, 0.022 + rand() * 0.03);
+    } else if (s.kind === 'campus') {
+      for (let n = 0; n < 16; n++) put(blocks, cu + (rand() * 1.6 - 0.8), cvv + (rand() * 1.6 - 0.8), 0.06 + rand() * 0.05, 0.04 + rand() * 0.04, 0.012 + rand() * 0.012);
+    } else {
+      for (let n = 0; n < 14; n++) put(tall, cu + (rand() * 1.6 - 0.8), cvv + (rand() * 1.6 - 0.8), 0.07 + rand() * 0.05, 0.05 + rand() * 0.04, 0.02 + rand() * 0.03);
     }
   }
-  const roads = new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(roadPts),
-    new THREE.LineBasicMaterial({ color: C.road, transparent: true, opacity: 0.32 }));
-  scene.add(roads);
-
-  function ribbon(points, width, color, opacity) {
-    const curve = new THREE.CatmullRomCurve3(points);
-    const g = new THREE.TubeGeometry(curve, 120, width, 4, false);
-    const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color, transparent: true, opacity }));
-    scene.add(m);
-    return m;
+  // Blue Area: office towers either side of Jinnah Avenue
+  for (let u = -0.85; u < 3.7; u += 0.1) for (const side of [-1, 1]) {
+    if (rand() < 0.15) continue;
+    put(tall, u + rand() * 0.02, -1 + side * (0.1 + rand() * 0.03), 0.06 + rand() * 0.03, 0.05, 0.05 + rand() * (u < 1.5 ? 0.12 : 0.08));
   }
-  // Jinnah Avenue through the Centaurus towards Parliament
-  const jinnah = [];
-  for (let s = -5; s <= 4.9; s += 0.5) jinnah.push(toWorld({ x: origin.x + ux.x * s, y: origin.y + ux.y * s }, 0.01));
-  ribbon(jinnah, 0.025, C.road, 0.75);
-  // Margalla Road along the foot of the hills
-  const marg = [];
-  for (let x = -7; x <= 9; x += 0.5) marg.push(toWorld({ x, y: 1.42 + 0.22 * x }, 0.01));
-  ribbon(marg, 0.02, C.road, 0.6);
-
-  // City blocks (instanced), denser and taller along Jinnah Avenue (Blue Area)
-  const blockGeo = new THREE.BoxGeometry(1, 1, 1); blockGeo.translate(0, 0.5, 0);
-  const N = 1100;
-  const blocks = new THREE.InstancedMesh(blockGeo, new THREE.MeshStandardMaterial({ color: C.build, roughness: 0.8 }), N);
-  blocks.castShadow = true; blocks.receiveShadow = true;
-  const m4 = new THREE.Matrix4(), q = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), ang);
-  const sc = new THREE.Vector3(), pv = new THREE.Vector3();
-  let rnd = 7; const rand = () => (rnd = (rnd * 16807) % 2147483647) / 2147483647;
-  const avoid = Object.values(PLACES).map(toKm);
-  let n = 0;
-  for (let tries = 0; n < N && tries < 20000; tries++) {
-    const xk = -7 + rand() * 16, yk = -5.5 + rand() * 9;
-    if (hillHeight(xk, yk) > 0 || hillHeight(xk, yk + 0.25) > 0) continue;
-    if (avoid.some(a => Math.hypot(a.x - xk, a.y - yk) < 0.32)) continue;
-    // distance to Jinnah Avenue
-    const rx = xk - origin.x, ry = yk - origin.y;
-    const along = rx * ux.x + ry * ux.y, across = Math.abs(rx * uy.x + ry * uy.y);
-    const blue = across < 0.35 && along > 1.2 && along < 4.6;
-    if (!blue && rand() < 0.35) continue;
-    const h = blue ? 0.06 + rand() * 0.16 : 0.012 + rand() * 0.03;
-    const s = blue ? 0.06 + rand() * 0.06 : 0.04 + rand() * 0.05;
-    pv.copy(toWorld({ x: xk, y: yk }));
-    sc.set(s, h, s * (0.7 + rand() * 0.6));
-    m4.compose(pv, q, sc);
-    blocks.setMatrixAt(n++, m4);
-  }
-  blocks.count = n;
-  scene.add(blocks);
+  blocks.instanceColor.needsUpdate = true; tall.instanceColor.needsUpdate = true;
+  scene.add(blocks, tall);
 
   // Landmark models
   const marble = new THREE.MeshStandardMaterial({ color: C.marble, roughness: 0.55 });
   const granite = new THREE.MeshStandardMaterial({ color: C.granite, roughness: 0.6, side: THREE.DoubleSide });
   const shadowed = o => { o.traverse(c => { if (c.isMesh) { c.castShadow = true; c.receiveShadow = true; } }); return o; };
 
+  // Faisal Mosque: the eight-faceted tent of the prayer hall, four pencil minarets at its corners,
+  // and the colonnaded courtyard on its east side.
   function faisalMosque() {
     const g = new THREE.Group();
-    const tent = new THREE.Mesh(new THREE.ConeGeometry(0.16, 0.2, 4, 1), marble);
-    tent.rotation.y = Math.PI / 4; tent.position.y = 0.1; g.add(tent);
-    const base = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.015, 0.5), marble); base.position.y = 0.0075; g.add(base);
-    for (const [x, z] of [[-0.22, -0.22], [0.22, -0.22], [-0.22, 0.22], [0.22, 0.22]]) {
-      const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.011, 0.3, 8), marble);
-      shaft.position.set(x, 0.15, z); g.add(shaft);
-      const tip = new THREE.Mesh(new THREE.ConeGeometry(0.011, 0.05, 8), marble);
-      tip.position.set(x, 0.325, z); g.add(tip);
+    const a = 0.07, hm = 0.088, H = 0.125;
+    const C4 = [[-a, -a], [a, -a], [a, a], [-a, a]], v = [];
+    for (let k = 0; k < 4; k++) {
+      const [x1, z1] = C4[k], [x2, z2] = C4[(k + 1) % 4], mx = (x1 + x2) / 2, mz = (z1 + z2) / 2;
+      v.push(x1, 0, z1, x2, 0, z2, mx, hm, mz);          // gable wall
+      v.push(x1, 0, z1, mx, hm, mz, 0, H, 0);            // roof facets
+      v.push(mx, hm, mz, x2, 0, z2, 0, H, 0);
+    }
+    const tg = new THREE.BufferGeometry(); tg.setAttribute('position', new THREE.Float32BufferAttribute(v, 3)); tg.computeVertexNormals();
+    const hall = new THREE.Mesh(tg, new THREE.MeshStandardMaterial({ color: C.marble, roughness: 0.45, side: THREE.DoubleSide, flatShading: true }));
+    g.add(hall);
+    const fin = new THREE.Mesh(new THREE.ConeGeometry(0.004, 0.022, 8), new THREE.MeshStandardMaterial({ color: C.gold, emissive: C.gold, emissiveIntensity: 0.4 }));
+    fin.position.y = H + 0.011; g.add(fin);
+    const plat = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.006, 0.2), marble); plat.position.y = 0.003; g.add(plat);
+    const mH = 0.25;
+    for (const [x, z] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) {
+      const mg = new THREE.Group(); mg.position.set(x * 0.095, 0, z * 0.095);
+      const base = new THREE.Mesh(new THREE.BoxGeometry(0.014, 0.012, 0.014), marble); base.position.y = 0.006;
+      const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.0042, 0.0052, mH, 10), marble); shaft.position.y = mH / 2;
+      mg.add(base, shaft);
+      for (const f of [0.55, 0.8]) { const ring = new THREE.Mesh(new THREE.CylinderGeometry(0.0075, 0.0065, 0.006, 12), marble); ring.position.y = mH * f; mg.add(ring); }
+      const cap = new THREE.Mesh(new THREE.ConeGeometry(0.0046, 0.045, 10), marble); cap.position.y = mH + 0.0225; mg.add(cap);
+      g.add(mg);
+    }
+    // courtyard and porticoes to the east
+    const yard = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.004, 0.24), new THREE.MeshStandardMaterial({ color: 0xF6E6D8, roughness: 0.6 }));
+    yard.position.set(0.22, 0.002, 0); g.add(yard);
+    for (const [x, z, w, d] of [[0.22, -0.12, 0.24, 0.014], [0.22, 0.12, 0.24, 0.014], [0.34, 0, 0.014, 0.24]]) {
+      const p = new THREE.Mesh(new THREE.BoxGeometry(w, 0.012, d), marble); p.position.set(x, 0.006, z); g.add(p);
     }
     return shadowed(g);
   }
+
+  // Pakistan Monument: a blooming flower of curved granite petals, four large and three small, on a round platform.
+  function petalGeo(R0, R1, H, half, lean) {
+    const TS = 16, SS = 10, v = [], idx = [];
+    for (let i = 0; i <= TS; i++) {
+      const t = i / TS, w = half * Math.pow(Math.max(1 - Math.pow(t, 2.2), 0), 0.55);
+      const R = R0 + (R1 - R0) * t * t;
+      for (let j = 0; j <= SS; j++) {
+        const s = j / SS * 2 - 1, th = s * w;
+        const cup = 0.008 * (1 - s * s);           // slight cupping across the petal
+        v.push((R - cup) * Math.sin(th), H * t - lean * t * t, (R - cup) * Math.cos(th));
+      }
+    }
+    for (let i = 0; i < TS; i++) for (let j = 0; j < SS; j++) {
+      const a = i * (SS + 1) + j, b = a + SS + 1;
+      idx.push(a, b, a + 1, a + 1, b, b + 1);
+    }
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(v, 3)); g.setIndex(idx); g.computeVertexNormals();
+    return g;
+  }
   function pakistanMonument() {
     const g = new THREE.Group();
-    const petal = (r, h, yaw) => {
-      const m = new THREE.Mesh(new THREE.SphereGeometry(r, 18, 10, 0, Math.PI * 0.9, 0, Math.PI / 2), granite);
-      m.scale.set(1, h / r, 0.55);
-      const holder = new THREE.Group(); holder.rotation.y = yaw; m.position.z = r * 0.35; m.rotation.x = -0.18;
-      holder.add(m); g.add(holder);
-    };
-    for (let i = 0; i < 4; i++) petal(0.11, 0.17, i * Math.PI / 2);
-    for (let i = 0; i < 3; i++) petal(0.06, 0.09, Math.PI / 4 + i * (2 * Math.PI / 3));
-    const plinth = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.22, 0.02, 24), granite); plinth.position.y = 0.01; g.add(plinth);
+    const big = petalGeo(0.04, 0.075, 0.105, 0.7, 0.008), small = petalGeo(0.022, 0.04, 0.065, 0.62, 0.004);
+    for (let i = 0; i < 4; i++) { const m = new THREE.Mesh(big, granite); m.rotation.y = i * Math.PI / 2; m.position.y = 0.014; g.add(m); }
+    for (let i = 0; i < 3; i++) { const m = new THREE.Mesh(small, granite); m.rotation.y = Math.PI / 4 + i * Math.PI / 2; m.position.y = 0.014; g.add(m); }
+    const p1 = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.15, 0.008, 40), granite); p1.position.y = 0.004;
+    const p2 = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.105, 0.008, 40), granite); p2.position.y = 0.011;
+    g.add(p1, p2);
     return shadowed(g);
   }
   function parliament() {
@@ -215,7 +364,7 @@ export function init(stage, opts = {}) {
     return shadowed(g);
   }
 
-  const groundAt = km => hillHeight(km.x, km.y);
+  const groundAt = km => groundHeight(km.x, km.y);
   const objects = {};
   function place(key, obj, rotY = 0) {
     const km = toKm(PLACES[key]);
@@ -224,7 +373,7 @@ export function init(stage, opts = {}) {
     scene.add(obj);
     objects[key] = obj;
   }
-  place('fais', faisalMosque(), 0.2);
+  place('fais', faisalMosque(), 0.21); objects.fais.scale.setScalar(1.15);
   place('mon', pakistanMonument());
   place('parl', parliament(), ang);
   place('cent', centaurus(), ang);
@@ -261,7 +410,7 @@ export function init(stage, opts = {}) {
   // HTML labels that follow the 3D positions
   const layer = document.createElement('div'); layer.className = 'gl-labels'; stage.appendChild(layer);
   const labels = {};
-  const heights = { hotel: 0.62, fais: 0.42, mon: 0.26, parl: 0.2, cent: 0.34, safa: 0.07, dam: 0.12 };
+  const heights = { hotel: 0.62, fais: 0.34, mon: 0.2, parl: 0.2, cent: 0.34, safa: 0.07, dam: 0.12 };
   for (const [key, p] of Object.entries(PLACES)) {
     const el = document.createElement('div');
     el.className = 'gl-tag' + (key === 'hotel' ? ' home' : '');

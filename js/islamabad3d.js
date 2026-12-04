@@ -68,7 +68,7 @@ export function init(stage, opts = {}) {
   const camera = new THREE.PerspectiveCamera(32, 1, 0.05, 60);
   const home = { pos: new THREE.Vector3(-6.4, 7.0, 9.6), target: new THREE.Vector3(-0.8, 0, -0.3) };
   camera.position.copy(home.pos);
-  if (stage.clientWidth < 560) camera.position.copy(home.target).add(home.pos.clone().sub(home.target).multiplyScalar(0.72));
+  if (stage.clientWidth < 560) camera.position.copy(home.target).add(home.pos.clone().sub(home.target).multiplyScalar(0.9));
 
   // Lights
   scene.add(new THREE.HemisphereLight(0xFFF1E6, 0x8C4630, 1.15));
@@ -380,13 +380,27 @@ export function init(stage, opts = {}) {
   place('safa', mall(0.1, 0.08, 0.05), ang);
   place('dam', damanEKoh());
 
-  // The hotel: an ink tower with a gold crown that rises out of F-7
+  // The hotel: a 3D map pin, ink faces with a gold rim, that rises out of F-7 and always faces the viewer
   const hotel = new THREE.Group();
-  const tower = new THREE.Mesh(new THREE.BoxGeometry(0.085, 0.44, 0.085), new THREE.MeshStandardMaterial({ color: C.ink, roughness: 0.4, metalness: 0.2 }));
-  tower.position.y = 0.22;
-  const crown = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.025, 0.09), new THREE.MeshStandardMaterial({ color: C.gold, emissive: C.gold, emissiveIntensity: 0.6 }));
-  crown.position.y = 0.44;
-  hotel.add(tower, crown); shadowed(hotel);
+  const pinShape = (() => {
+    const R = 0.13, c = 0.27, L = Math.sqrt(c * c - R * R);
+    const tx = L * R / c, ty = L * L / c, a0 = Math.atan2(ty - c, tx);
+    const sh = new THREE.Shape();
+    sh.moveTo(0, 0); sh.lineTo(tx, ty); sh.absarc(0, c, R, a0, Math.PI - a0, false); sh.lineTo(0, 0);
+    const hole = new THREE.Path(); hole.absarc(0, c, R * 0.52, 0, Math.PI * 2, true); sh.holes.push(hole);
+    return sh;
+  })();
+  const pinGeo = new THREE.ExtrudeGeometry(pinShape, { depth: 0.03, bevelEnabled: true, bevelThickness: 0.016, bevelSize: 0.016, bevelSegments: 5, curveSegments: 40 });
+  pinGeo.translate(0, 0, -0.015);
+  const pinFace = new THREE.MeshStandardMaterial({ color: C.ink, roughness: 0.32, metalness: 0.35 });
+  const pinRim = new THREE.MeshStandardMaterial({ color: C.gold, emissive: C.gold, emissiveIntensity: 0.35, roughness: 0.3, metalness: 0.55 });
+  const pin = new THREE.Mesh(pinGeo, [pinFace, pinRim]);
+  const pinRing = new THREE.Mesh(new THREE.TorusGeometry(0.13 * 0.52, 0.016, 16, 48), pinRim);
+  pinRing.position.y = 0.27; pin.add(pinRing);
+  const pinGem = new THREE.Mesh(new THREE.SphereGeometry(0.03, 24, 16), new THREE.MeshStandardMaterial({ color: 0xFFF1E6, emissive: 0xFFE7CF, emissiveIntensity: 0.5, roughness: 0.4 }));
+  pinGem.position.y = 0.27; pin.add(pinGem);
+  const pinTurn = new THREE.Group(); pin.position.y = 0.03; pin.scale.setScalar(1.8); pinTurn.add(pin);
+  hotel.add(pinTurn); shadowed(hotel);
   hotel.scale.y = 0.001;
   place('hotel', hotel, ang);
   const ring = new THREE.Mesh(new THREE.RingGeometry(0.06, 0.075, 48), new THREE.MeshBasicMaterial({ color: 0xFFF1E6, transparent: true, side: THREE.DoubleSide }));
@@ -410,7 +424,7 @@ export function init(stage, opts = {}) {
   // HTML labels that follow the 3D positions
   const layer = document.createElement('div'); layer.className = 'gl-labels'; stage.appendChild(layer);
   const labels = {};
-  const heights = { hotel: 0.7, fais: 0.34, mon: 0.2, parl: 0.2, cent: 0.34, safa: 0.07, dam: 0.26 };
+  const heights = { hotel: 1.06, fais: 0.34, mon: 0.2, parl: 0.2, cent: 0.34, safa: 0.07, dam: 0.26 };
   for (const [key, p] of Object.entries(PLACES)) {
     const el = document.createElement('div');
     el.className = 'gl-tag' + (key === 'hotel' ? ' home' : '');
@@ -471,6 +485,9 @@ export function init(stage, opts = {}) {
     }
     const pulse = ((now - t0) % 2000) / 2000;
     ring.scale.setScalar(1 + pulse * 3); ring.material.opacity = 1 - pulse;
+    // pin faces the camera and floats gently
+    pinTurn.rotation.y = Math.atan2(camera.position.x - hotel.position.x, camera.position.z - hotel.position.z) - hotel.rotation.y;
+    if (!reduce) pin.position.y = 0.03 + Math.sin(now / 700) * 0.012;
     // moving light along the active route
     if (active && routes[active]) {
       const p = ((now - t0) % 1800) / 1800;
@@ -487,13 +504,32 @@ export function init(stage, opts = {}) {
     renderer.render(scene, camera);
     // labels
     const w = renderer.domElement.clientWidth, h = renderer.domElement.clientHeight;
-    for (const l of Object.values(labels)) {
+    // labels: project, then declutter so none covers the pin, the hotel label or another label
+    v.copy(hotel.position).setY(hotel.position.y + 0.78 * hotel.scale.y).project(camera);
+    const pinTop = (-v.y * 0.5 + 0.5) * h, pinX = (v.x * 0.5 + 0.5) * w;
+    v.copy(hotel.position).project(camera);
+    const pinBot = (-v.y * 0.5 + 0.5) * h, pinHalf = Math.max(14, (pinBot - pinTop) * 0.4);
+    const boxes = [{ l: pinX - pinHalf, r: pinX + pinHalf, t: pinTop, b: pinBot }];
+    const hit = (x) => boxes.some(o => x.l < o.r + 4 && x.r > o.l - 4 && x.t < o.b + 3 && x.b > o.t - 3);
+    const order = ['hotel', active, ...Object.keys(labels)].filter((k, i, a) => k && labels[k] && a.indexOf(k) === i);
+    for (const key of order) {
+      const l = labels[key];
       v.copy(l.anchor).project(camera);
       const hide = v.z > 1 || v.x < -1.1 || v.x > 1.1 || v.y < -1.1 || v.y > 1.1;
       l.el.style.opacity = hide ? 0 : '';
-      const half = (l.w || (l.w = l.el.offsetWidth)) / 2 + 8;
-      const px = Math.min(Math.max((v.x * 0.5 + 0.5) * w, half), w - half);
-      l.el.style.transform = `translate(${px}px, ${(-v.y * 0.5 + 0.5) * h}px) translate(-50%, -100%)`;
+      if (hide) continue;
+      const lw = l.el.offsetWidth, lh = l.el.offsetHeight, half = lw / 2 + 8;
+      const ax = (v.x * 0.5 + 0.5) * w, ay = (-v.y * 0.5 + 0.5) * h;
+      const cands = [[0, 0], [0, -(lh + 6)], [0, lh + 6], [-(lw / 2 + 12), 0], [lw / 2 + 12, 0], [0, -2 * (lh + 6)], [0, 2 * (lh + 6)]];
+      const tryAt = c => { const px = Math.min(Math.max(ax + c[0], half), w - half), py = ay + c[1]; return { px, py, box: { l: px - lw / 2, r: px + lw / 2, t: py - lh, b: py } }; };
+      let pick = null;
+      if (key !== 'hotel') {
+        const idx = [l.last || 0, ...cands.keys()];
+        for (const i of idx) { const c = tryAt(cands[i]); if (!hit(c.box)) { pick = c; l.last = i; break; } }
+      }
+      if (!pick) pick = tryAt([0, 0]);
+      boxes.push(pick.box);
+      l.el.style.transform = `translate(${pick.px}px, ${pick.py}px) translate(-50%, -100%)`;
     }
   }
   requestAnimationFrame(frame);

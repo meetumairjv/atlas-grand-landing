@@ -291,7 +291,7 @@ section{position:relative}
 .gl-tag .star svg{width:18px;height:18px;fill:#FFF8F0}
 @keyframes starpulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
 @media (prefers-reduced-motion:reduce){.gl-tag .star{animation:none}}
-@media (max-width:640px){.gl-tag{font-size:10.5px;padding:5px 9px}.gl-tag.home{font-size:13px;padding:8px 14px 8px 8px}.gl-tag.home img{width:22px;height:22px}.gl-tag .star{width:25px;height:25px;margin-left:-12.5px;top:-20px}.gl-tag .star svg{width:15px;height:15px}.gl-tag:not(.home):not(.on){opacity:.0!important}}
+@media (max-width:640px){.gl-tag{font-size:10.5px;padding:5px 9px}.gl-tag.home{font-size:13px;padding:8px 14px 8px 8px}.gl-tag.home img{width:22px;height:22px}.gl-tag .star{width:25px;height:25px;margin-left:-12.5px;top:-20px}.gl-tag .star svg{width:15px;height:15px}.gl-tag:not(.home):not(.on){font-size:10px;padding:4px 8px;background:rgba(255,241,230,.94)}.gl-tag:not(.home):not(.on) i{display:none}}
 /* details */
 .details{background:var(--peach)}
 .details .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,96px);align-items:center}
@@ -450,6 +450,9 @@ footer{background:#B57456;color:#FFFFFF;padding:72px 0 0;font-size:14px}
   body{padding-bottom:0}
   footer{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
   .f-dot{display:none}
+  /* Tighter gap between the OTA badges and Instagram */
+  .reviews{padding-bottom:44px}
+  .ig{padding-top:52px}
   .f-by{display:block;margin-top:8px;font-size:14px;font-weight:500;color:var(--ink)}
 }
 @media (prefers-reduced-motion:reduce){

@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Atlas Grand Hotel | Renovated Hotel in F-7 Markaz, Islamabad</title>
-<meta name="description" content="A newly renovated hotel on Bhittai Road in F-7 Markaz, Islamabad. Minutes from Faisal Mosque, steps from Safa Gold Mall. Private jacuzzi room. Book on WhatsApp.">
+<title>Atlas Grand Hotel | Luxury Hotel in F-7 Markaz, Islamabad</title>
+<meta name="description" content="A luxury hotel on Bhittai Road in F-7 Markaz, Islamabad. Minutes from Faisal Mosque, steps from Safa Gold Mall. Private jacuzzi room. Book on WhatsApp.">
 <meta name="theme-color" content="#3B2721">
 <meta property="og:title" content="Atlas Grand Hotel, F-7 Islamabad">
-<meta property="og:description" content="Newly renovated rooms in the centre of F-7. Book on WhatsApp.">
-<meta property="og:image" content="img/corridor.jpg">
+<meta property="og:description" content="Luxury rooms in the centre of F-7. Book on WhatsApp.">
+<meta property="og:image" content="img/hero.jpg">
 <link rel="icon" href="img/logo-peach.png">
 <link rel="preload" as="font" type="font/woff2" href="fonts/cormorant-garamond-latin-500-normal.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="fonts/jost-latin-400-normal.woff2" crossorigin>
-<link rel="preload" as="image" href="img/corridor.jpg">
+<link rel="preload" as="image" href="img/hero.jpg">
 
 <!-- Google tag (gtag.js), Google Ads account Atlas Hotel F7 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=AW-16732805587"></script>
@@ -75,7 +75,7 @@ p.body{color:var(--muted);max-width:520px}
 
 /* hero */
 .hero{position:relative;height:100svh;min-height:600px;color:#FFF6EE;overflow:hidden}
-.hero>img{position:absolute;inset:0;transform:scale(1.04);animation:settle 2.4s ease-out forwards}
+.hero>img{position:absolute;inset:0;object-position:50% 80%;transform:scale(1.04);animation:settle 2.4s ease-out forwards}
 @keyframes settle{to{transform:scale(1)}}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(40,22,16,.45),rgba(40,22,16,.25) 40%,rgba(40,22,16,.7))}
 .hero-mark{position:absolute;inset:0;z-index:2;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 var(--pad)}
@@ -180,6 +180,13 @@ section{position:relative}
 .suite .tagline{color:var(--terra);margin-bottom:12px}
 .suite h3{font-size:clamp(34px,3.4vw,48px);margin-bottom:10px}
 .suite p.body{margin-bottom:22px}
+.exec{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:clamp(56px,5.4vw,84px);gap:16px}
+.exec .frame{background:var(--peach)}
+.exec-text{grid-column:1/5;grid-row:1/6;align-self:center;padding-right:12px}
+.exec-text h3{font-size:clamp(30px,2.8vw,40px);margin:6px 0 14px}
+.exec-text p.body{margin-bottom:24px}
+.e1{grid-column:5/10;grid-row:1/6}.e2{grid-column:10/13;grid-row:1/5}.e3{grid-column:10/13;grid-row:5/10}
+.e4{grid-column:1/5;grid-row:6/10}.e5{grid-column:5/8;grid-row:6/10}.e6{grid-column:8/10;grid-row:6/10}
 .room-list{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(24px,3vw,44px) clamp(20px,2.5vw,36px)}
 .room{text-decoration:none;display:block}
 .room:nth-child(even){margin-top:90px}
@@ -256,6 +263,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
   .map{min-height:320px}
 }
 @media (max-width:900px){
+  .exec{grid-template-columns:1fr 1fr;grid-auto-rows:auto}
+  .exec>*{grid-column:auto!important;grid-row:auto!important}
+  .exec .frame{aspect-ratio:4/3}
+  .exec-text{grid-column:1/-1!important;padding:0 0 8px}
+  .exec .e1{grid-column:1/-1!important}
   .suite{grid-template-columns:1fr}
   .suite .s-main{grid-row:auto}
 }
@@ -301,7 +313,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
   <div class="bar-in">
     <ul class="caps">
       <li><a class="ulink" href="#location">Location</a></li>
-      <li><a class="ulink" href="#jacuzzi">Jacuzzi Suite</a></li>
+      <li><a class="ulink" href="#suite">Jacuzzi Suite</a></li>
       <li><a class="ulink" href="#rooms">Rooms</a></li>
       <li><a class="ulink" href="#weddings">Weddings</a></li>
     </ul>
@@ -312,14 +324,14 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
 
 <main id="top">
   <section class="hero">
-    <img src="img/corridor.jpg" srcset="img/corridor-sm.jpg 900w, img/corridor.jpg 2000w" sizes="100vw" alt="Renovated corridor at Atlas Grand Hotel with gold wall lights and a marble floor" fetchpriority="high">
+    <img src="img/hero.jpg" srcset="img/hero-sm.jpg 1000w, img/hero.jpg 2200w" sizes="100vw" alt="Corridor at Atlas Grand Hotel with gold wall lights and a marble floor" fetchpriority="high">
     <div class="hero-mark" aria-hidden="true">
       <span>Atlas</span>
       <img src="img/logo-gold.png" alt="">
       <span>Grand</span>
     </div>
     <div class="hero-foot">
-      <h1>Atlas Grand Hotel. Newly renovated rooms in the heart of F-7, Islamabad.</h1>
+      <h1>Atlas Grand Hotel. Luxury rooms in the heart of F-7, Islamabad.</h1>
       <div class="hero-right">
         <span class="caps">Bhittai Road, F-7 Markaz<br>Islamabad</span>
         <a class="btn btn-fill" href="#" data-wa="stay" data-track="whatsapp"><svg><use href="#i-wa"/></svg>Book on WhatsApp</a>
@@ -331,7 +343,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
     <div class="wrap">
       <div class="rv">
         <p class="caps label">Atlas Grand, F-7</p>
-        <p class="lead">A newly renovated hotel on the main road of F-7 Markaz, Islamabad's most sought-after sector. Walk to Safa Gold Mall and Jinnah Super, and reach Faisal Mosque in eight minutes.</p>
+        <p class="lead">A luxury hotel on the main road of F-7 Markaz, Islamabad's most sought-after sector. Walk to Safa Gold Mall and Jinnah Super, and reach Faisal Mosque in eight minutes.</p>
         <div class="stats">
           <div class="stat"><b>9.1</b><span>Location score, Booking.com</span></div>
           <div class="stat"><b>6 min</b><span>Walk to Safa Gold Mall</span></div>
@@ -426,29 +438,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
     </div>
   </section>
 
-  <section class="jac pad" id="jacuzzi">
-    <div class="wrap">
-      <div class="jac-photos rv">
-        <div class="frame"><img loading="lazy" src="img/jacuzzi-sm.jpg" alt="Private corner jacuzzi with two headrests in the Jacuzzi Suite"></div>
-        <div class="frame"><img loading="lazy" src="img/jacuzzi-amenities-sm.jpg" alt="Atlas Grand bath amenities and fresh towels beside the jacuzzi"></div>
-      </div>
-      <div class="rv">
-        <p class="caps label">The Jacuzzi Suite</p>
-        <h2>A private jacuzzi, in the middle of F-7</h2>
-        <p class="body">Our Jacuzzi Suite has its own two-person whirlpool tub, a rare find in this part of Islamabad. Made for anniversaries, honeymoons and slow weekends.</p>
-        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:32px">
-          <a class="btn btn-fill" href="#" data-wa="room" data-room="Jacuzzi Suite" data-track="whatsapp"><svg><use href="#i-wa"/></svg>Ask about the Jacuzzi Suite</a>
-          <a class="btn btn-line" href="#suite">See the suite</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <section class="rooms pad" id="rooms">
     <div class="wrap">
       <div class="head rv">
         <p class="caps label">Rooms</p>
-        <p class="lead">Marble floors, warm lighting and soft linen in every room, with a minibar, coffee machine, flat-screen TV and free Wi-Fi. Rates are confirmed on WhatsApp.</p>
+        <p class="lead">Two ways to stay: our signature Jacuzzi Suite, or one of our Executive Rooms. Rates are confirmed on WhatsApp.</p>
       </div>
       <div class="suite rv" id="suite">
         <div class="frame s-main"><img loading="lazy" src="img/suite-bed-sm.jpg" srcset="img/suite-bed-sm.jpg 900w, img/suite-bed.jpg 2000w" sizes="(max-width:900px) 100vw, 60vw" alt="Jacuzzi Suite with a king bed, curved sofa, fireplace screen and corner jacuzzi"></div>
@@ -464,23 +458,19 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
           <a class="btn btn-fill" href="#" data-wa="room" data-room="Jacuzzi Suite" data-track="whatsapp"><svg><use href="#i-wa"/></svg>Book the Jacuzzi Suite</a>
         </div>
       </div>
-      <div class="room-list">
-        <a class="room rv" href="#" data-wa="room" data-room="Superior King Room" data-track="whatsapp">
-          <div class="frame"><img loading="lazy" src="img/king-tufted-sm.jpg" alt="Superior King Room with a tall tufted headboard and sofa"></div>
-          <h3>Superior King Room</h3><p class="meta">65 m² · King bed · Sitting area</p><span class="ask caps"><span class="ulink">Ask about this room</span></span>
-        </a>
-        <a class="room rv" href="#" data-wa="room" data-room="King Room with Garden View" data-track="whatsapp">
-          <div class="frame"><img loading="lazy" src="img/king-green-sm.jpg" alt="King Room with Garden View with a sage wall, rattan headboard and cane sofa"></div>
-          <h3>King Room with Garden View</h3><p class="meta">70 m² · Extra-large king bed · Balcony</p><span class="ask caps"><span class="ulink">Ask about this room</span></span>
-        </a>
-        <a class="room rv" href="#" data-wa="room" data-room="Deluxe King Room" data-track="whatsapp">
-          <div class="frame"><img loading="lazy" src="img/king-classic-sm.jpg" alt="Deluxe King Room with a panelled headboard and wall TV"></div>
-          <h3>Deluxe King Room</h3><p class="meta">56 m² · King bed · City view</p><span class="ask caps"><span class="ulink">Ask about this room</span></span>
-        </a>
-        <a class="room rv" href="#" data-wa="room" data-room="Large Double Room" data-track="whatsapp">
-          <div class="frame"><img loading="lazy" src="img/king-leather-sm.jpg" alt="Large Double Room with a caramel leather bed and pendant lights"></div>
-          <h3>Large Double Room</h3><p class="meta">Double bed · Breakfast included</p><span class="ask caps"><span class="ulink">Ask about this room</span></span>
-        </a>
+      <div class="exec rv">
+        <div class="exec-text">
+          <p class="caps tagline" style="color:var(--terra)">Executive Rooms</p>
+          <h3>King, twin and family rooms</h3>
+          <p class="body">Every Executive Room is finished in marble, walnut and soft linen, with a smart TV, minibar, coffee machine and free Wi-Fi. Tell us your dates and who's travelling, and we'll match you to the right room.</p>
+          <a class="btn btn-fill" href="#" data-wa="room" data-room="Executive Room" data-track="whatsapp"><svg><use href="#i-wa"/></svg>Ask about Executive Rooms</a>
+        </div>
+        <div class="frame e1"><img loading="lazy" src="img/king-tufted-sm.jpg" alt="Executive Room with a tall tufted headboard and sofa"></div>
+        <div class="frame e2"><img loading="lazy" src="img/king-green-sm.jpg" alt="Executive Room with a sage wall, rattan headboard and cane sofa"></div>
+        <div class="frame e3"><img loading="lazy" src="img/king-leather-sm.jpg" alt="Executive Room with a caramel leather bed and globe pendant lights"></div>
+        <div class="frame e4"><img loading="lazy" src="img/king-lounge-sm.jpg" alt="Executive Room with a sofa, patterned rug and wooden bed"></div>
+        <div class="frame e5"><img loading="lazy" src="img/king-classic-sm.jpg" alt="Executive Room with a panelled headboard and lounge corner"></div>
+        <div class="frame e6"><img loading="lazy" src="img/king-sofa-sm.jpg" alt="Executive Room with a curved headboard, sofa and floor lamp"></div>
       </div>
     </div>
   </section>
@@ -488,7 +478,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
   <section class="interiors pad">
     <div class="wrap">
       <div class="int-head rv">
-        <p class="caps label">Renovated interiors</p>
+        <p class="caps label">Interiors</p>
         <p class="lead">Rattan and walnut, hammered metal ceilings, marble underfoot. The whole hotel has been redesigned, from the lobby to the last corridor.</p>
       </div>
       <div class="collage rv">

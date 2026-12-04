@@ -17,11 +17,14 @@
 <link rel="preload" as="font" type="font/woff2" href="fonts/jost-latin-400-normal.woff2" crossorigin>
 <link rel="preload" as="image" href="img/king-tufted.jpg">
 
-<!--
-  GOOGLE TAG: paste the Google Ads tag (gtag.js) from
-  Google Ads > Goals > Conversions here, then fill in the two
-  conversion labels in AG_CONVERSIONS near the bottom of this file.
--->
+<!-- Google tag (gtag.js), Google Ads account Atlas Hotel F7 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-16732805587"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'AW-16732805587');
+</script>
 
 <style>
 @font-face{font-family:"Cormorant Garamond";font-weight:500;font-display:swap;src:url(fonts/cormorant-garamond-latin-500-normal.woff2) format("woff2")}
@@ -456,13 +459,12 @@ document.querySelectorAll("[data-wa]").forEach(function(a){
 });
 
 /* Conversion tracking. Paste the conversion labels from Google Ads, e.g. "AW-1234567890/AbC-dEfGhIj". */
-var AG_CONVERSIONS = { whatsapp: "", call: "" };
+var AG_CONVERSIONS = { whatsapp: "AW-16732805587/rt7CCJnMosUdENOz6ao-", call: "AW-16732805587/jc3oCJzMosUdENOz6ao-" };
 document.addEventListener("click", function(e){
   var a = e.target.closest("[data-track]"); if(!a) return;
   var type = a.dataset.track;
   window.dataLayer = window.dataLayer || [];
-  window.dataLayer.push({ event: "lead_click", lead_type: type });
-  if (typeof window.gtag === "function" && AG_CONVERSIONS[type]) {
+    if (typeof window.gtag === "function" && AG_CONVERSIONS[type]) {
     window.gtag("event", "conversion", { send_to: AG_CONVERSIONS[type] });
   }
 });

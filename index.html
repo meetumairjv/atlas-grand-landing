@@ -9,7 +9,11 @@
 <meta property="og:title" content="Atlas Grand Hotel, F-7 Islamabad">
 <meta property="og:description" content="Luxury rooms in the centre of F-7. Book on WhatsApp.">
 <meta property="og:image" content="img/hero.jpg">
-<link rel="icon" href="img/logo-peach.png">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="img/icon-192.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta name="theme-color" content="#3B2721">
 <link rel="preload" as="font" type="font/woff2" href="fonts/cormorant-garamond-latin-500-normal.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="fonts/jost-latin-400-normal.woff2" crossorigin>
 <link rel="preload" as="image" href="img/hero.jpg">
@@ -282,6 +286,13 @@ section{position:relative}
 .quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,48px);text-align:left}
 .quote p{font:500 clamp(22px,1.9vw,27px)/1.3 var(--serif);margin-bottom:16px}
 .quote cite{font-style:normal;color:var(--muted);font-size:14px}
+.listed{display:flex;justify-content:center;align-items:center;gap:14px 18px;margin-top:64px;flex-wrap:wrap}
+.listed .caps{font-size:12px;color:var(--muted);margin-right:6px}
+.ota{text-decoration:none;display:inline-flex;align-items:center;gap:12px;background:#FFFDFB;border:1px solid var(--line);border-radius:999px;padding:13px 24px;color:var(--ink);transition:transform .25s,box-shadow .25s}
+.ota b{font:600 17px/1 var(--sans);letter-spacing:-.01em}
+.ota span{font-size:13px;color:var(--muted)}
+.ota img{height:22px;width:auto;display:block}
+a.ota:hover{transform:translateY(-2px);box-shadow:0 10px 24px -14px rgba(59,39,33,.45)}
 
 /* visit */
 .visit .label{color:#E9C9B2}
@@ -589,7 +600,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
           <li>Corporate rates for repeat and multi-room bookings</li>
           <li>Work desk, smart TV and Wi-Fi throughout the hotel</li>
           <li>24-hour check-in for late flights</li>
-          <li>Breakfast, room service and free parking</li>
+          <li>Complimentary breakfast, room service and free parking</li>
         </ul>
         <div class="acts"><a class="btn btn-fill" href="#" data-wa="corp" data-track="whatsapp"><svg><use href="#i-wa"/></svg>Send a corporate query</a><a class="btn btn-line" href="tel:+923111805555" data-track="call"><svg><use href="#i-call"/></svg>Call for corporate rates</a></div>
       </div>
@@ -606,9 +617,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
       <div class="rv">
         <p class="caps label">Your stay</p>
         <h2 style="margin:20px 0 22px">Breakfast, service and the small things</h2>
-        <p class="body">Guests on Booking.com rate our breakfast "exceptional". Continental, American and full English, served downstairs or in your room.</p>
+        <p class="body">Breakfast is complimentary with your stay, and guests on Booking.com rate it "exceptional". Continental, American or full English, served downstairs or in your room.</p>
         <ul class="amen">
-          <li>Breakfast in the room</li><li>Room service</li><li>24-hour front desk</li><li>Private check-in</li><li>Free parking</li>
+          <li>Complimentary breakfast</li><li>Room service</li><li>24-hour front desk</li><li>Private check-in</li><li>Free parking</li>
           <li>Wi-Fi in every room and corridor</li><li>Smart TV in every room</li><li>In-room safe</li><li>Daily housekeeping</li><li>Tour desk</li><li>Luggage storage</li>
         </ul>
       </div>
@@ -629,6 +640,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
         <blockquote class="quote rv"><p>"The room was clean, well-furnished, and thoughtfully designed to provide comfort."</p><cite>Akram, Pakistan · Booking.com</cite></blockquote>
         <blockquote class="quote rv"><p>"A great combination of wonderful decoration and comfortable bedrooms."</p><cite>M. Showkat · Google</cite></blockquote>
         <blockquote class="quote rv"><p>"Excellent location. The staff was very cooperative and supportive."</p><cite>Farzana, Saudi Arabia · Booking.com</cite></blockquote>
+      </div>
+      <!-- To show the official Booking.com and Agoda badges, drop their badge files in img/ and put an <img> inside each .ota link. -->
+      <div class="listed rv">
+        <span class="caps">Also listed on</span>
+        <a class="ota" href="https://www.booking.com/hotel/pk/atlas-islamabad.html" target="_blank" rel="noopener" data-track="booking-listing"><b>Booking.com</b><span>8.0 · 256 reviews</span></a>
+        <span class="ota"><b>Agoda</b></span>
       </div>
     </div>
   </section>
@@ -663,6 +680,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
         <p class="body">We're in Jinnah Super Market, the heart of the F-7 sector, on Bhittai Road. Next to Blue Area, below the Margalla Hills and 8 minutes from Faisal Mosque. About 40 minutes from Islamabad International Airport.</p>
         <ul class="info">
           <li><span>Check-in and check-out</span><span>24 hours</span></li>
+          <li><span>Breakfast</span><span>Complimentary</span></li>
           <li><span>Parking</span><span>Free</span></li>
           <li><span>Reservations</span><span><a class="ulink" href="tel:+923111805555" data-track="call">0311 1805555</a></span></li>
         </ul>

@@ -436,6 +436,21 @@ footer{background:#B57456;color:#FFFFFF;padding:72px 0 0;font-size:14px}
   .intro-photos .f2{grid-column:1;grid-row:1}
   /* 8. Hero text clears the WhatsApp / Call bar */
   .hero-foot{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+  /* ---- Mobile set 2 ---- */
+  /* Hero: no small name at the top, logo block starts near the top, slow zoom in only (20% faster) */
+  .nav:not(.solid) .mark{opacity:0}
+  .hero-mark{align-content:start;padding-top:calc(28px + env(safe-area-inset-top))}
+  .hero-mark span,.hero-mark span:last-child{font-size:34px}
+  .hero>img{animation:push 17.6s ease-out forwards}
+  /* Intro photos bottom-aligned, the tall lobby photo rises beside the 24h stat */
+  .intro .stats{display:grid;grid-template-columns:1fr 1fr;gap:28px 16px}
+  .intro-photos{align-items:end}
+  .intro-photos .f1{margin-top:-118px}
+  /* Footer clears the WhatsApp / Call bar; credit on its own line */
+  body{padding-bottom:0}
+  footer{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+  .f-dot{display:none}
+  .f-by{display:block;margin-top:8px;font-size:14px;font-weight:500;color:var(--ink)}
 }
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
@@ -774,7 +789,7 @@ footer{background:#B57456;color:#FFFFFF;padding:72px 0 0;font-size:14px}
     </div>
     <div class="f-bottom">
       <div class="f-ota"><span class="caps">Also on</span><a href="https://www.booking.com/hotel/pk/atlas-islamabad.html" target="_blank" rel="noopener" data-track="booking-listing"><picture><source media="(max-width:640px)" srcset="img/logo-booking-ink.png"><img src="img/logo-booking-cream.png" width="361" height="60" alt="Booking.com"></picture></a><a href="https://www.agoda.com/en-gb/atlas-hotel-h15915299/hotel/islamabad-pk.html" target="_blank" rel="noopener" data-track="agoda-listing"><picture><source media="(max-width:640px)" srcset="img/logo-agoda-ink.png"><img class="ag" src="img/logo-agoda-cream.png" width="188" height="96" alt="Agoda"></picture></a></div>
-      <span>© 2026 Atlas Grand Hotel · Website by <a class="ulink" href="https://www.aclanglobal.com" target="_blank" rel="noopener">AClan</a></span>
+      <span>© 2026 Atlas Grand Hotel<span class="f-dot"> · </span><span class="f-by">Website by <a class="ulink" href="https://www.aclanglobal.com" target="_blank" rel="noopener">AClan</a></span></span>
     </div>
   </div>
 </footer>

@@ -42,6 +42,7 @@
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+*,*::before,*::after{font-variant-numeric:lining-nums!important}
 body{background:var(--cream);color:var(--ink);font:400 17px/1.65 var(--sans)}
 img{display:block;width:100%;height:100%;object-fit:cover}
 a{color:inherit}
@@ -265,9 +266,13 @@ section{position:relative}
 .gl-tag i{font-style:normal;color:var(--terra)}
 .gl-tag.on{background:var(--ink);color:#FFF1E6}
 .gl-tag.on i{color:#F7C9AC}
-.gl-tag.home{background:var(--ink);color:#FFF1E6;padding:7px 13px 7px 8px;cursor:default}
-.gl-tag.home img{width:20px;height:20px;object-fit:contain}
-@media (max-width:640px){.gl-tag{font-size:10.5px;padding:5px 9px}.gl-tag:not(.home):not(.on){opacity:.0!important}}
+.gl-tag.home{background:var(--ink);color:#FFF1E6;padding:13px 20px 11px 11px;font-size:16px;font-weight:500;letter-spacing:.04em;cursor:default;z-index:3;box-shadow:0 0 0 2px #D9A86A,0 14px 30px -12px rgba(40,15,8,.75)}
+.gl-tag.home img{width:28px;height:28px;object-fit:contain}
+.gl-tag .star{position:absolute;left:50%;top:-24px;width:30px;height:30px;margin-left:-15px;border:2px solid var(--ink);border-radius:50%;background:#D9A86A;display:grid;place-items:center;box-shadow:0 6px 16px -6px rgba(40,15,8,.7);animation:starpulse 2.4s ease-in-out infinite}
+.gl-tag .star svg{width:18px;height:18px;fill:#FFF8F0}
+@keyframes starpulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+@media (prefers-reduced-motion:reduce){.gl-tag .star{animation:none}}
+@media (max-width:640px){.gl-tag{font-size:10.5px;padding:5px 9px}.gl-tag.home{font-size:13px;padding:8px 14px 8px 8px}.gl-tag.home img{width:22px;height:22px}.gl-tag .star{width:25px;height:25px;margin-left:-12.5px;top:-20px}.gl-tag .star svg{width:15px;height:15px}.gl-tag:not(.home):not(.on){opacity:.0!important}}
 /* details */
 .details{background:var(--peach)}
 .details .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,96px);align-items:center}
@@ -420,7 +425,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
       </div>
       <div class="intro-photos rv">
         <div class="frame f1"><img loading="lazy" src="img/lobby-sm.jpg" alt="Reception with marble floor, curved sofas and the backlit AG sign"></div>
-        <div class="frame f2"><img loading="lazy" src="img/facade-night-sm.jpg" alt="The lit Atlas Grand Hotel facade and sign on Bhittai Road at night"></div>
+        <div class="frame f2"><img loading="lazy" src="img/facade-sm.jpg" alt="The illuminated Atlas Grand Hotel facade on Bhittai Road at night"></div>
       </div>
     </div>
   </section>

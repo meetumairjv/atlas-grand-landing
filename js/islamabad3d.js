@@ -410,11 +410,11 @@ export function init(stage, opts = {}) {
   // HTML labels that follow the 3D positions
   const layer = document.createElement('div'); layer.className = 'gl-labels'; stage.appendChild(layer);
   const labels = {};
-  const heights = { hotel: 0.62, fais: 0.34, mon: 0.2, parl: 0.2, cent: 0.34, safa: 0.07, dam: 0.12 };
+  const heights = { hotel: 0.7, fais: 0.34, mon: 0.2, parl: 0.2, cent: 0.34, safa: 0.07, dam: 0.26 };
   for (const [key, p] of Object.entries(PLACES)) {
     const el = document.createElement('div');
     el.className = 'gl-tag' + (key === 'hotel' ? ' home' : '');
-    el.innerHTML = key === 'hotel' ? '<img src="img/logo-peach.png" alt="">Atlas Grand' : `${p.name} <i>${p.t}</i>`;
+    el.innerHTML = key === 'hotel' ? '<span class="star" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg></span><img src="img/logo-peach.png" alt="">Atlas Grand Hotel' : `${p.name} <i>${p.t}</i>`;
     if (key !== 'hotel') el.addEventListener('click', () => select(key, true));
     layer.appendChild(el);
     labels[key] = { el, anchor: objects[key].position.clone().setY(objects[key].position.y + heights[key]) };

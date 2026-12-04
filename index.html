@@ -213,6 +213,23 @@ section{position:relative}
 .wed ul{list-style:none;margin:28px 0 34px}
 .wed li{padding:12px 0;border-bottom:1px solid var(--line)}
 
+/* corporate */
+.corp{background:var(--ink);color:#F7E6D8}
+.corp .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(32px,6vw,96px);align-items:center}
+.corp .label{color:#E9C9B2}
+.corp p.body{color:#D9BFAE}
+.corp ul{list-style:none;margin:28px 0 34px}
+.corp li{padding:12px 0;border-bottom:1px solid rgba(247,230,216,.2)}
+.corp-photos{display:grid;grid-template-columns:1.3fr 1fr;gap:16px;align-items:start}
+.corp-photos .frame{background:#4a332c}
+.corp-photos .frame:first-child{aspect-ratio:4/3;margin-top:70px}
+.corp-photos .frame:last-child{aspect-ratio:3/4}
+/* instagram */
+.ig-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:40px;flex-wrap:wrap}
+.ig-head .btn-line{color:var(--ink)}
+.ig-head .btn-line:hover{background:var(--peach)}
+.ig-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.ig-grid .frame{aspect-ratio:4/5;display:block}
 /* details */
 .details{background:var(--peach)}
 .details .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,96px);align-items:center}
@@ -263,6 +280,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
   .map{min-height:320px}
 }
 @media (max-width:900px){
+  .corp .wrap{grid-template-columns:1fr}
+  .ig-grid{grid-template-columns:repeat(3,1fr)}
   .exec{grid-template-columns:1fr 1fr;grid-auto-rows:auto}
   .exec>*{grid-column:auto!important;grid-row:auto!important}
   .exec .frame{aspect-ratio:4/3}
@@ -316,6 +335,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
       <li><a class="ulink" href="#suite">Jacuzzi Suite</a></li>
       <li><a class="ulink" href="#rooms">Rooms</a></li>
       <li><a class="ulink" href="#weddings">Weddings</a></li>
+      <li><a class="ulink" href="#corporate">Corporate</a></li>
     </ul>
     <a class="mark" href="#top">Atlas Grand</a>
     <a class="book caps ulink" href="#" data-wa="stay" data-track="whatsapp">Book on WhatsApp</a>
@@ -515,6 +535,27 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
     </div>
   </section>
 
+  <section class="corp pad" id="corporate">
+    <div class="wrap">
+      <div class="corp-photos rv">
+        <div class="frame"><img loading="lazy" src="img/desk-sm.jpg" alt="Work desk with a lamp and notepad in an Executive Room"></div>
+        <div class="frame"><img loading="lazy" src="img/wardrobe-sm.jpg" alt="Walnut wardrobe with an in-room safe and tea station"></div>
+      </div>
+      <div class="rv">
+        <p class="caps label">Corporate stays</p>
+        <h2 style="margin:20px 0 22px">A central base for your company's guests</h2>
+        <p class="body">Housing visiting colleagues, clients or consultants in Islamabad? F-7 Markaz is next to Blue Area and minutes from the city's offices, with restaurants and shopping on the doorstep.</p>
+        <ul>
+          <li>Corporate rates for repeat and multi-room bookings</li>
+          <li>Work desk, free Wi-Fi and an in-room safe</li>
+          <li>24-hour check-in for late flights</li>
+          <li>Breakfast, room service and free parking</li>
+        </ul>
+        <a class="btn btn-fill" href="#" data-wa="corp" data-track="whatsapp"><svg><use href="#i-wa"/></svg>Send a corporate query</a>
+      </div>
+    </div>
+  </section>
+
   <section class="details pad">
     <div class="wrap">
       <div class="strip rv">
@@ -548,6 +589,27 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
         <blockquote class="quote rv"><p>"The room was clean, well-furnished, and thoughtfully designed to provide comfort."</p><cite>Akram, Pakistan · Booking.com</cite></blockquote>
         <blockquote class="quote rv"><p>"A great combination of wonderful decoration and comfortable bedrooms."</p><cite>M. Showkat · Google</cite></blockquote>
         <blockquote class="quote rv"><p>"Excellent location. The staff was very cooperative and supportive."</p><cite>Farzana, Saudi Arabia · Booking.com</cite></blockquote>
+      </div>
+    </div>
+  </section>
+
+  <section class="ig pad" id="instagram">
+    <div class="wrap">
+      <div class="ig-head rv">
+        <div>
+          <p class="caps label">Instagram</p>
+          <h2 style="margin-top:20px">@atlashotelpk</h2>
+        </div>
+        <a class="btn btn-line" href="https://www.instagram.com/atlashotelpk/" target="_blank" rel="noopener">Follow on Instagram</a>
+      </div>
+      <!-- To show the live feed, replace this grid with the embed code from a feed widget (e.g. Behold or LightWidget). -->
+      <div class="ig-grid rv">
+        <a class="frame" href="https://www.instagram.com/atlashotelpk/" target="_blank" rel="noopener"><img loading="lazy" src="img/welcome-cards-sm.jpg" alt="Atlas Grand welcome cards on a tray"></a>
+        <a class="frame" href="https://www.instagram.com/atlashotelpk/" target="_blank" rel="noopener"><img loading="lazy" src="img/suite-room-sm.jpg" alt="Jacuzzi Suite lounge with fireplace screen"></a>
+        <a class="frame" href="https://www.instagram.com/atlashotelpk/" target="_blank" rel="noopener"><img loading="lazy" src="img/vanity-sm.jpg" alt="Vanity with Atlas Grand amenities"></a>
+        <a class="frame" href="https://www.instagram.com/atlashotelpk/" target="_blank" rel="noopener"><img loading="lazy" src="img/breakfast-sm.jpg" alt="Breakfast served in the room"></a>
+        <a class="frame" href="https://www.instagram.com/atlashotelpk/" target="_blank" rel="noopener"><img loading="lazy" src="img/chandelier-sm.jpg" alt="Ring chandelier under a hammered metal ceiling"></a>
+        <a class="frame" href="https://www.instagram.com/atlashotelpk/" target="_blank" rel="noopener"><img loading="lazy" src="img/flowers-sm.jpg" alt="Flowers on a marble plinth"></a>
       </div>
     </div>
   </section>
@@ -591,7 +653,8 @@ var WA_NUMBER = "923111805555";
 var WA_TEXT = {
   stay:  "Hi, I'd like to check availability at Atlas Grand Hotel.",
   room:  "Hi, I'd like to check availability for the {room} at Atlas Grand Hotel.",
-  group: "Hi, I'd like a group rate for wedding guests at Atlas Grand Hotel."
+  group: "Hi, I'd like a group rate for wedding guests at Atlas Grand Hotel.",
+  corp:  "Hi, I have a corporate query for Atlas Grand Hotel. We're looking to book rooms for our company's guests."
 };
 document.querySelectorAll("[data-wa]").forEach(function(a){
   var t = WA_TEXT[a.dataset.wa].replace("{room}", a.dataset.room || "room");

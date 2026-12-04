@@ -231,14 +231,14 @@ section{position:relative}
 .wed li{padding:12px 0;border-bottom:1px solid var(--line)}
 
 /* corporate */
-.corp{background:var(--ink);color:#F7E6D8}
+.corp{background:#8A6150;color:#FFF6EE}
 .corp .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(32px,6vw,96px);align-items:center}
-.corp .label{color:#E9C9B2}
-.corp p.body{color:#D9BFAE}
+.corp .label{color:#FCE3D1}
+.corp p.body{color:#F6E4D6}
 .corp ul{list-style:none;margin:28px 0 34px}
-.corp li{padding:12px 0;border-bottom:1px solid rgba(247,230,216,.2)}
+.corp li{padding:12px 0;border-bottom:1px solid rgba(255,241,230,.28)}
 .corp-photos{display:grid;grid-template-columns:1.3fr 1fr;gap:16px;align-items:start}
-.corp-photos .frame{background:#4a332c}
+.corp-photos .frame{background:#7A5444}
 .corp-photos .frame:first-child{aspect-ratio:4/3;margin-top:70px}
 .corp-photos .frame:last-child{aspect-ratio:3/4}
 /* instagram */
@@ -249,7 +249,7 @@ section{position:relative}
 .ig-grid .frame{aspect-ratio:4/5;display:block}
 .acts{display:flex;gap:12px;flex-wrap:wrap}
 .hl{color:var(--terra);font-style:italic}
-.corp .hl{color:#F2B896}
+.corp .hl{color:#FFD2B4}
 .corp .btn-line,.loc .btn-line{color:inherit}
 .nav .book{display:flex;gap:26px}
 .wed-grid{grid-template-columns:1fr 1fr}
@@ -315,16 +315,19 @@ a.ota:hover{transform:translateY(-2px);box-shadow:0 10px 24px -14px rgba(59,39,3
 .info li span:first-child{color:#C8AE9E}
 .visit .btn-line{color:#F7E6D8}
 .map{width:100%;height:100%;min-height:460px;border:0;filter:sepia(.35) saturate(.8);background:#4a332c url(img/facade-sm.jpg) center/cover}
-footer{background:#2E1E19;color:#C8AE9E;font-size:14px;padding:30px 0}
-footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
-footer{padding:36px 0}
-.f-brand img{height:92px;width:auto;display:block}
-.f-ota{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:center}
-.f-ota .caps{font-size:11px;color:#C8AE9E;margin-right:4px}
-.ota-s{display:inline-flex;align-items:center;justify-content:center;width:132px;height:44px;background:#FBF4EC;border-radius:999px;transition:transform .25s}
-.ota-s img{max-width:92px;max-height:24px;width:auto;height:auto;display:block}
-a.ota-s:hover{transform:translateY(-2px)}
-@media (max-width:820px){footer .wrap{flex-direction:column;text-align:center;gap:22px}.f-ota .caps{flex-basis:100%;text-align:center;margin:0}}
+footer{background:var(--peach);color:var(--ink);padding:72px 0 0;font-size:14px}
+.f-top{display:flex;flex-direction:column;align-items:center;text-align:center;gap:22px}
+.f-brand img{height:110px;width:auto;display:block}
+.f-line{font:500 clamp(26px,3vw,38px)/1.2 var(--serif);max-width:640px}
+.nw{white-space:nowrap}
+.f-nav{display:flex;gap:14px 34px;flex-wrap:wrap;justify-content:center;margin-top:4px}
+.f-bottom{margin-top:56px;border-top:1px solid rgba(59,39,33,.18);padding:22px 0 26px;display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.f-ota{display:flex;align-items:center;gap:26px}
+.f-ota a{display:block;transition:opacity .25s,transform .25s;opacity:.75}
+.f-ota a:hover{opacity:1;transform:translateY(-2px)}
+.f-ota img{height:18px;width:auto;display:block}
+.f-ota img.ag{height:30px}
+@media (max-width:700px){footer{padding-top:56px}.f-brand img{height:92px}.f-nav{gap:14px 22px}.f-bottom{flex-direction:column;text-align:center}}
 
 .mbar{display:none}
 
@@ -716,13 +719,15 @@ a.ota-s:hover{transform:translateY(-2px)}
 
 <footer>
   <div class="wrap">
-    <a class="f-brand" href="#top" aria-label="Atlas Grand Hotel, back to top"><img src="img/logo-peach.png" width="500" height="872" alt="Atlas Grand Hotel logo"></a>
-    <div class="f-ota">
-      <span class="caps">Also listed on</span>
-      <a class="ota-s" href="https://www.booking.com/hotel/pk/atlas-islamabad.html" target="_blank" rel="noopener" data-track="booking-listing"><img src="img/logo-booking.png" width="361" height="60" alt="Booking.com"></a>
-      <a class="ota-s" href="https://www.agoda.com/en-gb/atlas-hotel-h15915299/hotel/islamabad-pk.html" target="_blank" rel="noopener" data-track="agoda-listing"><img src="img/logo-agoda.png" width="188" height="96" alt="Agoda"></a>
+    <div class="f-top">
+      <a class="f-brand" href="#top" aria-label="Atlas Grand Hotel, back to top"><img src="img/logo-ink.png" width="500" height="872" alt="Atlas Grand Hotel logo"></a>
+      <p class="f-line">Luxury rooms in the heart of <span class="nw">F-7</span>, Islamabad.</p>
+      <nav class="f-nav caps"><a class="ulink" href="#location">Location</a><a class="ulink" href="#rooms">Rooms</a><a class="ulink" href="#weddings">Weddings</a><a class="ulink" href="#corporate">Corporate</a><a class="ulink" href="#" data-wa="stay" data-track="whatsapp">WhatsApp</a><a class="ulink" href="tel:+923111805555" data-track="call">Call 0311 1805555</a></nav>
     </div>
-    <span class="f-copy">© 2026 Atlas Grand Hotel · Website by <a class="ulink" href="https://www.aclanglobal.com" target="_blank" rel="noopener" style="color:#F7E6D8">AClan</a></span>
+    <div class="f-bottom">
+      <div class="f-ota"><span class="caps">Also on</span><a href="https://www.booking.com/hotel/pk/atlas-islamabad.html" target="_blank" rel="noopener" data-track="booking-listing"><img src="img/logo-booking-ink.png" width="361" height="60" alt="Booking.com"></a><a href="https://www.agoda.com/en-gb/atlas-hotel-h15915299/hotel/islamabad-pk.html" target="_blank" rel="noopener" data-track="agoda-listing"><img class="ag" src="img/logo-agoda-ink.png" width="188" height="96" alt="Agoda"></a></div>
+      <span>© 2026 Atlas Grand Hotel · Website by <a class="ulink" href="https://www.aclanglobal.com" target="_blank" rel="noopener">AClan</a></span>
+    </div>
   </div>
 </footer>
 

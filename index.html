@@ -1,21 +1,18 @@
 <!doctype html>
-<html lang="en" data-type="place">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Atlas Grand Hotel | Renovated Hotel in F-7 Markaz, Islamabad</title>
-<meta name="description" content="Newly renovated rooms in F-7 Markaz, Islamabad, steps from Jinnah Super Market. 24-hour check-in, breakfast, free parking. Check availability on WhatsApp.">
-<meta name="page-type" content="place">
-<meta name="site-kind" content="other">
-<meta name="page-kind" content="place">
-<meta name="theme-color" content="#2B201B">
+<meta name="description" content="A newly renovated hotel on Bhittai Road in F-7 Markaz, Islamabad. Minutes from Faisal Mosque, steps from Safa Gold Mall. Private jacuzzi room. Book on WhatsApp.">
+<meta name="theme-color" content="#3B2721">
 <meta property="og:title" content="Atlas Grand Hotel, F-7 Islamabad">
-<meta property="og:description" content="Newly renovated rooms in the centre of Islamabad. Check availability on WhatsApp.">
-<meta property="og:image" content="img/king-tufted.jpg">
+<meta property="og:description" content="Newly renovated rooms in the centre of F-7. Book on WhatsApp.">
+<meta property="og:image" content="img/corridor.jpg">
 <link rel="icon" href="img/logo-peach.png">
 <link rel="preload" as="font" type="font/woff2" href="fonts/cormorant-garamond-latin-500-normal.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="fonts/jost-latin-400-normal.woff2" crossorigin>
-<link rel="preload" as="image" href="img/king-tufted.jpg">
+<link rel="preload" as="image" href="img/corridor.jpg">
 
 <!-- Google tag (gtag.js), Google Ads account Atlas Hotel F7 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=AW-16732805587"></script>
@@ -25,6 +22,7 @@
   gtag('js', new Date());
   gtag('config', 'AW-16732805587');
 </script>
+<script>document.documentElement.classList.add('js')</script>
 
 <style>
 @font-face{font-family:"Cormorant Garamond";font-weight:500;font-display:swap;src:url(fonts/cormorant-garamond-latin-500-normal.woff2) format("woff2")}
@@ -32,416 +30,542 @@
 @font-face{font-family:"Jost";font-weight:400;font-display:swap;src:url(fonts/jost-latin-400-normal.woff2) format("woff2")}
 @font-face{font-family:"Jost";font-weight:500;font-display:swap;src:url(fonts/jost-latin-500-normal.woff2) format("woff2")}
 :root{
-  --bg:#F6F0E8; --surface:#EDE3D6; --ink:#2B201B; --muted:#6B5C52;
-  --accent:#5E2429; --accent-ink:#FFF8F1; --gold:#B48A4E; --line:#DCCFBF;
+  --cream:#FBF4EC; --peach:#F4DCCB; --peach-2:#EFCDB5; --terra:#C1704F; --terra-dk:#A85C3F;
+  --ink:#3B2721; --muted:#7A6157; --gold:#B8895A; --line:#E6D3C3; --wa:#1F8A4C;
   --serif:"Cormorant Garamond",Georgia,serif; --sans:"Jost",system-ui,sans-serif;
-  --wrap:1200px; --pad:clamp(20px,4vw,48px);
+  --pad:clamp(20px,4vw,56px);
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--sans)}
+body{background:var(--cream);color:var(--ink);font:400 17px/1.65 var(--sans)}
 img{display:block;width:100%;height:100%;object-fit:cover}
 a{color:inherit}
-.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--pad)}
-h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.08;letter-spacing:-.01em}
-h2{font-size:clamp(34px,4.4vw,56px);margin-bottom:18px}
-h3{font-size:26px}
-.eyebrow{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:14px;font-weight:500}
-.lede{font-size:18px;color:var(--muted);max-width:560px}
+.wrap{max-width:1360px;margin:0 auto;padding:0 var(--pad)}
+.caps{font:500 12px/1.4 var(--sans);letter-spacing:.24em;text-transform:uppercase}
+.label{display:flex;align-items:center;gap:10px;color:var(--muted)}
+.label::before{content:"";width:7px;height:7px;background:var(--terra)}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.05}
+h2{font-size:clamp(38px,5vw,68px);letter-spacing:-.01em}
+h3{font-size:clamp(26px,2.4vw,34px)}
+.lead{font-family:var(--serif);font-size:clamp(24px,2.6vw,36px);line-height:1.3;color:var(--ink)}
+p.body{color:var(--muted);max-width:520px}
 
-/* buttons: one style family */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:52px;padding:0 26px;border-radius:2px;
-  font:500 15px/1 var(--sans);letter-spacing:.04em;text-decoration:none;cursor:pointer;border:1px solid transparent;
-  transition:transform .18s ease,background-color .18s ease,color .18s ease,border-color .18s ease}
-.btn svg{width:19px;height:19px;flex:none}
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:52px;padding:0 28px;border-radius:999px;
+  font:500 13px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;text-decoration:none;cursor:pointer;border:1px solid transparent;
+  transition:transform .2s ease,background-color .2s ease,color .2s ease}
+.btn svg{width:18px;height:18px;flex:none}
 .btn:hover{transform:translateY(-2px)}
-.btn:active{transform:translateY(0) scale(.98)}
-.btn-primary{background:var(--accent);color:var(--accent-ink)}
-.btn-primary:hover{background:#4a1b20}
-.btn-ghost{border-color:currentColor;color:inherit;background:transparent}
-.btn-ghost:hover{background:rgba(255,255,255,.08)}
-.on-light .btn-ghost:hover{background:var(--surface)}
-.actions{display:flex;gap:12px;flex-wrap:wrap}
+.btn:active{transform:scale(.98)}
+.btn-fill{background:var(--terra);color:#FFF6EE}
+.btn-fill:hover{background:var(--terra-dk)}
+.btn-line{border-color:currentColor;background:transparent}
+.btn-line:hover{background:rgba(255,255,255,.12)}
+.ulink{text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .3s;padding-bottom:2px}
+.ulink:hover{background-size:100% 1px}
 
 /* nav */
-.nav{position:sticky;top:0;z-index:20;background:var(--ink);color:#F3E6D3}
-.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
-.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
-.brand img{width:auto;height:44px}
-.brand span{font-family:var(--serif);font-size:22px;letter-spacing:.14em;text-transform:uppercase}
-.nav ul{display:flex;gap:28px;list-style:none;font-size:14px;letter-spacing:.06em}
-.nav ul a{text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .25s;padding-bottom:3px}
-.nav ul a:hover{background-size:100% 1px}
-.nav .btn{height:40px;padding:0 18px;font-size:14px}
+.nav{position:fixed;inset:0 0 auto;z-index:40;color:#FFF6EE;transition:background-color .35s,color .35s}
+.nav .bar-in{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:68px;padding:0 var(--pad)}
+.nav ul{display:flex;gap:26px;list-style:none}
+.nav .mark{font:500 15px/1 var(--sans);letter-spacing:.42em;text-transform:uppercase;text-decoration:none;opacity:0;transition:opacity .35s}
+.nav .book{justify-self:end}
+.nav.solid{background:rgba(251,244,236,.96);color:var(--ink);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav.solid .mark{opacity:1}
 
 /* hero */
-.hero{position:relative;min-height:calc(100svh - 68px);display:flex;align-items:flex-end;color:#FFF8F1;overflow:hidden}
-.hero>img{position:absolute;inset:0}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(28,18,14,.72) 0%,rgba(28,18,14,.45) 50%,rgba(28,18,14,.1) 100%),linear-gradient(180deg,rgba(28,18,14,0) 40%,rgba(28,18,14,.55) 100%)}
-.hero .wrap{position:relative;z-index:1;width:100%;padding-bottom:clamp(40px,8vh,88px)}
-.hero h1{font-size:clamp(42px,6.4vw,84px);max-width:900px;margin-bottom:20px}
-.hero p{font-size:19px;max-width:620px;margin-bottom:30px;color:#F3E6D3}
-.facts{display:flex;gap:28px;flex-wrap:wrap;margin-top:34px;font-size:14px;letter-spacing:.06em;color:#E9D9C3}
-.facts b{font-family:var(--serif);font-size:26px;font-weight:600;color:#fff;margin-right:6px;letter-spacing:0}
+.hero{position:relative;height:100svh;min-height:600px;color:#FFF6EE;overflow:hidden}
+.hero>img{position:absolute;inset:0;transform:scale(1.04);animation:settle 2.4s ease-out forwards}
+@keyframes settle{to{transform:scale(1)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(40,22,16,.45),rgba(40,22,16,.25) 40%,rgba(40,22,16,.7))}
+.hero-mark{position:absolute;inset:0;z-index:2;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 var(--pad)}
+.hero-mark span{font:500 clamp(34px,6.4vw,104px)/1 var(--sans);letter-spacing:.32em;text-transform:uppercase}
+.hero-mark span:last-child{text-align:right;letter-spacing:.32em;margin-right:-.32em}
+.hero-mark img{width:clamp(90px,10vw,150px);height:auto;margin:0 clamp(16px,3vw,48px)}
+.hero-foot{position:absolute;left:0;right:0;bottom:0;z-index:3;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;padding:0 var(--pad) clamp(24px,5vh,44px)}
+.hero h1{font:400 clamp(20px,1.9vw,28px)/1.25 var(--serif);max-width:440px}
+.hero-right{display:flex;flex-direction:column;align-items:flex-end;gap:14px;text-align:right}
+.hero-right .caps{opacity:.9}
 
-/* sections */
-main>section{padding:clamp(64px,10vh,112px) 0}
-.screen{min-height:100svh;display:flex;align-items:center}
-.screen>.wrap{width:100%}
-.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,72px);align-items:start}
-.frame{overflow:hidden;background:var(--surface)}
-.frame img{transition:transform .6s ease}
-a.frame:hover img,.frame:hover img{transform:scale(1.03)}
+/* reveal */
+.js .rv{opacity:0;transform:translateY(24px);transition:opacity .9s ease,transform .9s ease}
+.js .rv.in{opacity:1;transform:none}
+
+section{position:relative}
+.pad{padding:clamp(80px,13vh,150px) 0}
+
+/* intro */
+.intro .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,96px);align-items:end}
+.intro .lead{margin:22px 0 28px}
+.intro .stats{display:flex;gap:40px;flex-wrap:wrap;margin-top:8px}
+.stat b{display:block;font:500 clamp(40px,4vw,56px)/1 var(--serif);color:var(--terra)}
+.stat span{font-size:14px;color:var(--muted)}
+.intro-photos{display:grid;grid-template-columns:1.1fr .9fr;gap:16px;align-items:end}
+.intro-photos .f1{aspect-ratio:3/4}
+.intro-photos .f2{aspect-ratio:4/5;margin-bottom:-60px}
+.frame{overflow:hidden;background:var(--peach)}
+.frame img{transition:transform .8s ease}
+.frame:hover img{transform:scale(1.03)}
 
 /* location */
-#location .split{align-items:stretch}
-.loc-photos{display:grid;grid-template-columns:1fr 1fr;gap:14px;min-height:560px}
-.loc-photos .frame{height:100%}
-.near{list-style:none;margin:28px 0 32px;border-top:1px solid var(--line)}
-.near li{display:flex;justify-content:space-between;padding:13px 0;border-bottom:1px solid var(--line);font-size:16px}
-.near li span:last-child{color:var(--muted)}
+.loc{background:var(--terra);color:#FFF1E6;overflow:hidden}
+.loc .label{color:#F8D9C4}.loc .label::before{background:#FFE2CF}
+.loc-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(24px,4vw,64px);align-items:center}
+.loc h2{margin:20px 0 22px}
+.loc p.body{color:#F8DCCB}
+.places{list-style:none;margin:30px 0 34px;border-top:1px solid rgba(255,230,212,.35)}
+.places li{display:grid;grid-template-columns:28px 1fr auto;align-items:center;gap:10px;padding:14px 4px;border-bottom:1px solid rgba(255,230,212,.35);cursor:pointer;transition:background-color .25s,padding .25s}
+.places li .n{font:500 13px var(--sans);color:#FFE2CF}
+.places li .t{font-size:15px;color:#FFE2CF;white-space:nowrap}
+.places li strong{font:500 21px/1.2 var(--serif)}
+.places li.on{background:rgba(255,240,228,.12);padding-left:12px}
+.loc .btn-fill{background:#FFF1E6;color:var(--terra-dk)}
+.loc .btn-fill:hover{background:#fff}
 
-/* rooms */
-.rooms{background:var(--surface)}
-.room-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;margin-top:40px}
-.room{background:var(--bg);display:flex;flex-direction:column;text-decoration:none;transition:transform .2s ease,box-shadow .2s ease}
-.room:hover{transform:translateY(-2px);box-shadow:0 14px 30px -18px rgba(43,32,27,.45)}
-.room .frame{aspect-ratio:16/10}
-.room-body{padding:22px 24px 24px;display:flex;flex-direction:column;gap:8px;flex:1}
-.room-meta{font-size:14px;color:var(--muted);letter-spacing:.03em}
-.room-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:auto;padding-top:14px;border-top:1px solid var(--line)}
-.price{font-family:var(--serif);font-size:26px;font-weight:600}
-.price small{font:400 13px var(--sans);color:var(--muted);display:block;letter-spacing:.03em}
-.link{font-size:14px;font-weight:500;letter-spacing:.06em;color:var(--accent);background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .25s;padding-bottom:2px}
-.room:hover .link{background-size:100% 1px}
-.rates-note{margin-top:22px;font-size:14px;color:var(--muted)}
+.stage{position:relative;aspect-ratio:1/1;perspective:1600px;perspective-origin:50% 30%}
+.plane{position:absolute;inset:12% 14% 6% 4%;transform-style:preserve-3d;transform:rotateX(54deg) rotateZ(-24deg);transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.stage:hover .plane{transform:rotateX(50deg) rotateZ(-18deg)}
+.plane svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.plane .shadow{position:absolute;inset:4%;background:rgba(80,30,15,.35);filter:blur(30px);transform:translateZ(-30px)}
+.route{fill:none;stroke:#FFF1E6;stroke-width:2.4;stroke-linecap:round;stroke-dasharray:6 7;opacity:.25;transition:opacity .4s}
+.route.on{opacity:1;animation:dash 1.2s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-26}}
+.pin{position:absolute;transform-style:preserve-3d;width:0;height:0}
+.pin .up{position:absolute;left:0;bottom:0;transform:rotateZ(24deg) rotateX(-54deg);transform-origin:0 100%;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.stage:hover .pin .up{transform:rotateZ(18deg) rotateX(-50deg)}
+.pin .stem{position:absolute;left:-1px;bottom:0;width:2px;height:46px;background:linear-gradient(#FFF1E6,rgba(255,241,230,0))}
+.pin .tag{position:absolute;left:-14px;bottom:42px;white-space:nowrap;background:#FFF1E6;color:var(--ink);border-radius:999px;padding:6px 12px 6px 10px;font:500 12px/1 var(--sans);letter-spacing:.06em;display:flex;gap:8px;align-items:center;box-shadow:0 8px 20px -10px rgba(60,20,10,.6);transition:transform .35s,background-color .35s,color .35s}
+.pin .tag i{font-style:normal;color:var(--terra);font-weight:500}
+.pin.on .tag{background:var(--ink);color:#FFF1E6;transform:translateY(-6px) scale(1.06)}
+.pin.on .tag i{color:#F7C9AC}
+.pin .dot{position:absolute;left:-5px;top:-5px;width:10px;height:10px;border-radius:50%;background:#FFF1E6}
+.pin.home .dot{width:18px;height:18px;left:-9px;top:-9px;background:var(--ink);box-shadow:0 0 0 6px rgba(59,39,33,.25)}
+.pin.home .dot::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid #FFF1E6;animation:pulse 2.2s ease-out infinite}
+@keyframes pulse{from{transform:scale(.6);opacity:1}to{transform:scale(2.6);opacity:0}}
+.pin.home .stem{height:70px;background:linear-gradient(var(--ink),rgba(59,39,33,0))}
+.pin.home .tag{bottom:66px;background:var(--ink);color:#FFF1E6;padding:8px 14px 8px 8px}
+.pin.left .tag{left:auto;right:-14px}
+.pin.tall .stem{height:104px}.pin.tall .tag{bottom:100px}
+.pin.home .tag img{width:22px;height:22px;object-fit:contain}
 
-/* groups */
-.group-grid{display:grid;grid-template-columns:1.25fr 1fr 1fr;grid-template-rows:1fr 1fr;gap:14px;height:min(68vh,620px)}
-.group-grid .frame:first-child{grid-row:span 2}
-.group-grid .frame:nth-child(2){grid-column:span 2}
-.checks{list-style:none;margin:24px 0 32px}
-.checks li{padding:10px 0 10px 30px;position:relative;border-bottom:1px solid var(--line)}
-.checks li::before{content:"";position:absolute;left:4px;top:19px;width:12px;height:7px;border-left:2px solid var(--gold);border-bottom:2px solid var(--gold);transform:rotate(-45deg)}
+/* under one roof */
+.roof .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,96px);align-items:center}
+.roof-photos{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.roof-photos .frame:first-child{aspect-ratio:3/4;margin-top:80px}
+.roof-photos .frame:last-child{aspect-ratio:3/4}
+.roof ul{list-style:none;margin:30px 0 34px;border-top:1px solid var(--line)}
+.roof li{display:flex;justify-content:space-between;gap:16px;padding:15px 0;border-bottom:1px solid var(--line)}
+.roof li span:last-child{color:var(--muted);text-align:right}
 
-/* inside: mosaic */
-.dark{background:var(--ink);color:#F3E6D3}
-.dark .lede{color:#CDBBA6}
-.mosaic{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:clamp(150px,17vw,230px);gap:12px;margin-top:40px}
-.mosaic .tall{grid-row:span 2}
-.mosaic .wide{grid-column:span 2}
+/* jacuzzi */
+.jac{background:var(--ink);color:#F7E6D8}
+.jac .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:clamp(32px,5vw,80px);align-items:center}
+.jac-photos{display:grid;grid-template-columns:1.4fr 1fr;gap:16px;align-items:end}
+.jac-photos .frame{background:#4a332c}
+.jac-photos .frame:first-child{aspect-ratio:3/4}
+.jac-photos .frame:last-child{aspect-ratio:3/4;margin-bottom:-40px}
+.jac .label{color:#E9C9B2}
+.jac h2{margin:20px 0 22px}
+.jac p.body{color:#D9BFAE}
+.jac .btn-line{color:#F7E6D8}
 
-/* details: square grid + text */
-#details .split{align-items:center;grid-template-columns:1.3fr 1fr}
-.detail-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.detail-grid .frame{aspect-ratio:1}
-.amen{list-style:none;columns:2;column-gap:28px;margin-top:26px}
-.amen li{break-inside:avoid;padding:9px 0;border-bottom:1px solid var(--line);font-size:16px}
+/* rooms (wythe-style label column) */
+.rooms .head{display:grid;grid-template-columns:320px 1fr;gap:40px;margin-bottom:56px}
+.rooms .head .lead{max-width:760px}
+.room-list{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(24px,3vw,44px) clamp(20px,2.5vw,36px)}
+.room{text-decoration:none;display:block}
+.room:nth-child(even){margin-top:90px}
+.room .frame{aspect-ratio:4/3;margin-bottom:20px}
+.room h3{margin-bottom:6px}
+.room .meta{font-size:15px;color:var(--muted)}
+.room .ask{display:inline-block;margin-top:12px;color:var(--terra);font-size:12px}
+.room:hover .ask .ulink{background-size:100% 1px}
+
+/* interiors */
+.interiors{background:var(--peach)}
+.int-head{display:grid;grid-template-columns:320px 1fr;gap:40px;margin-bottom:56px}
+.collage{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:clamp(60px,6vw,96px);gap:16px}
+.collage .frame{background:var(--peach-2)}
+.c1{grid-column:1/6;grid-row:1/7}.c2{grid-column:6/10;grid-row:2/6}.c3{grid-column:10/13;grid-row:1/5}
+.c4{grid-column:10/13;grid-row:5/9}.c5{grid-column:3/7;grid-row:7/11}.c6{grid-column:7/10;grid-row:6/10}
+
+/* weddings */
+.wed .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(32px,6vw,96px);align-items:center}
+.wed-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.wed-grid .frame{aspect-ratio:1}
+.wed-grid .frame:nth-child(2){margin-top:60px}
+.wed-grid .frame:nth-child(3){margin-top:-60px}
+.wed ul{list-style:none;margin:28px 0 34px}
+.wed li{padding:12px 0;border-bottom:1px solid var(--line)}
+
+/* details */
+.details{background:var(--peach)}
+.details .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,96px);align-items:center}
+.strip{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.strip .frame{aspect-ratio:3/4;background:var(--peach-2)}
+.strip .frame:nth-child(3n+2){transform:translateY(36px)}
+.amen{list-style:none;columns:2;column-gap:28px;margin-top:28px}
+.amen li{break-inside:avoid;padding:9px 0;border-bottom:1px solid #E5C7B2;font-size:16px}
 
 /* reviews */
-.scores{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:36px 0 44px}
-.scores div{padding:24px 0;text-align:left}
-.scores div+div{padding-left:24px;border-left:1px solid var(--line)}
-.scores b{display:block;font-family:var(--serif);font-size:clamp(40px,5vw,60px);font-weight:500;line-height:1}
-.scores span{font-size:14px;color:var(--muted);letter-spacing:.04em}
-.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-.quote{background:var(--bg);padding:28px}
-.quote p{font-family:var(--serif);font-size:22px;line-height:1.3;margin-bottom:18px}
-.quote cite{font-style:normal;font-size:14px;color:var(--muted);letter-spacing:.03em}
+.reviews .wrap{text-align:center}
+.reviews .label{justify-content:center}
+.scores{display:flex;justify-content:center;gap:clamp(24px,6vw,90px);margin:44px 0 56px;flex-wrap:wrap}
+.scores b{display:block;font:500 clamp(48px,5vw,72px)/1 var(--serif);color:var(--terra)}
+.scores span{font-size:14px;color:var(--muted)}
+.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,48px);text-align:left}
+.quote p{font:500 clamp(22px,1.9vw,27px)/1.3 var(--serif);margin-bottom:16px}
+.quote cite{font-style:normal;color:var(--muted);font-size:14px}
 
-/* visit / close */
-.close .split{align-items:stretch}
-.close .big{font-family:var(--serif);font-size:clamp(40px,5.6vw,74px);line-height:1.02;margin:8px 0 22px}
-.map{min-height:420px;border:0;width:100%;height:100%;filter:grayscale(.25) sepia(.15);background:#d9cbb8 url(img/facade-sm.jpg) center/cover}
-.info{list-style:none;margin:6px 0 30px}
-.info li{padding:11px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:20px}
-.info li span:first-child{color:var(--muted)}
-
-footer{background:var(--ink);color:#CDBBA6;font-size:14px;padding:36px 0 40px}
+/* visit */
+.visit{background:var(--ink);color:#F7E6D8}
+.visit .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,96px);align-items:stretch}
+.visit .big{font:500 clamp(44px,6vw,86px)/1 var(--serif);margin:22px 0 30px}
+.visit .label{color:#E9C9B2}
+.info{list-style:none;margin-bottom:34px}
+.info li{display:flex;justify-content:space-between;gap:20px;padding:13px 0;border-bottom:1px solid rgba(247,230,216,.2)}
+.info li span:first-child{color:#C8AE9E}
+.visit .btn-line{color:#F7E6D8}
+.map{width:100%;height:100%;min-height:460px;border:0;filter:sepia(.35) saturate(.8);background:#4a332c url(img/facade-sm.jpg) center/cover}
+footer{background:#2E1E19;color:#C8AE9E;font-size:14px;padding:30px 0}
 footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
-footer img{height:56px;width:auto}
 
-/* mobile action bar */
-.bar{display:none}
+.mbar{display:none}
 
-@media (max-width:1024px){
+@media (max-width:1080px){
   .nav ul{display:none}
-  .group-grid{height:min(60vh,520px)}
-  .quotes{grid-template-columns:1fr 1fr}
-  .quotes .quote:last-child{grid-column:span 2}
+  .rooms .head,.int-head{grid-template-columns:1fr;gap:18px}
 }
-@media (max-width:820px){
-  .screen{min-height:auto;display:block}
-  #details .split{grid-template-columns:1fr}
-  .loc-photos{min-height:0}
-  .loc-photos .frame{aspect-ratio:4/5;height:auto}
-  .split{grid-template-columns:1fr}
-  .room-grid{grid-template-columns:1fr}
-  .mosaic{grid-template-columns:repeat(2,1fr);grid-auto-rows:42vw}
-  .group-grid{grid-template-columns:1fr 1fr;grid-template-rows:auto;height:auto}
-  .group-grid .frame{aspect-ratio:4/3}
-  .group-grid .frame:first-child{grid-row:auto;grid-column:span 2}
-  .group-grid .frame:nth-child(2){grid-column:auto}
-  .scores{grid-template-columns:1fr 1fr}
-  .scores div:nth-child(3){padding-left:0;border-left:0}
-  .scores div:nth-child(n+3){border-top:1px solid var(--line)}
+@media (max-width:900px){
+  .intro .wrap,.loc-grid,.roof .wrap,.jac .wrap,.wed .wrap,.details .wrap,.visit .wrap{grid-template-columns:1fr}
+  .intro-photos .f2{margin-bottom:0}
+  .stage{max-width:620px;margin:0 auto;width:100%}
   .quotes{grid-template-columns:1fr}
-  .quotes .quote:last-child{grid-column:auto}
+  .collage{grid-template-columns:repeat(2,1fr);grid-auto-rows:auto}
+  .collage .frame{grid-column:auto!important;grid-row:auto!important;aspect-ratio:3/4}
+  .collage .frame:first-child{grid-column:span 2!important;aspect-ratio:4/3}
+  .jac-photos .frame:last-child{margin-bottom:0}
   .map{min-height:320px}
 }
-@media (max-width:560px){
-  body{font-size:16px;padding-bottom:72px}
-  .brand span{font-size:18px}
-  .nav .btn{display:none}
-  .hero{min-height:calc(100svh - 68px - 72px)}
-  .hero .actions .btn{width:100%}
-  .facts{gap:18px}
+@media (max-width:640px){
+  body{font-size:16px;padding-bottom:70px}
+  .nav .bar-in{grid-template-columns:1fr auto}
+  .nav .book{display:none}
+  .nav .mark{opacity:1;font-size:13px;letter-spacing:.32em}
+  .hero-mark{grid-template-columns:1fr;justify-items:center;align-content:center;gap:18px}
+  .hero-mark span,.hero-mark span:last-child{text-align:center;font-size:40px;letter-spacing:.34em;margin-right:-.34em}
+  .hero-mark img{order:-1;width:84px;margin:0}
+  .hero-foot{flex-direction:column;align-items:flex-start}
+  .hero-right{align-items:flex-start;text-align:left}
+  .hero-right .btn{display:none}
+  .room-list{grid-template-columns:1fr}
+  .room:nth-child(even){margin-top:0}
+  .roof-photos .frame:first-child{margin-top:40px}
   .amen{columns:1}
-  .detail-grid{grid-template-columns:1fr 1fr}
-  .bar{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:var(--ink)}
-  .bar .btn{height:48px;padding:0 12px}
-  .bar .btn-ghost{color:#F3E6D3}
+  .stage{aspect-ratio:4/5}
+  .plane{inset:14% 10% 12% 6%}
+  .pin .tag{font-size:11px;padding:5px 9px 5px 8px}
+  .pin:not(.home):not(.on) .tag{opacity:0}
+  .pin[data-k=fais] .tag{left:-14px;right:auto}
+  .pin.tall .stem{height:46px}.pin.tall .tag{bottom:42px}
+  .mbar{display:grid;grid-template-columns:1.4fr 1fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:50;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:var(--ink)}
+  .mbar .btn{height:48px;padding:0 10px;font-size:12px;letter-spacing:.1em}
+  .mbar .btn-line{color:#F7E6D8}
 }
-@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .js .rv{opacity:1;transform:none}
+}
 </style>
 </head>
 <body>
-<!--
-  Kind: place (hotel). Main action: check availability on WhatsApp; second: call.
-  Look: brand colours from the AG identity (espresso, cream, burgundy, gold), Cormorant Garamond + Jost, square photos.
-  Room names from Booking.com. No prices on the page by request; rates are confirmed on WhatsApp.
--->
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24a8.24 8.24 0 0 1 8.24 8.25c0 4.54-3.7 8.23-8.24 8.23Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.16.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.24 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.22-.16-.47-.28Z"/></symbol>
   <symbol id="i-call" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M5.5 3.5h3l1.5 4-2 1.3a11 11 0 0 0 5.2 5.2l1.3-2 4 1.5v3a2 2 0 0 1-2 2A16.5 16.5 0 0 1 3.5 5.5a2 2 0 0 1 2-2Z"/></symbol>
 </svg>
 
-<nav class="nav" aria-label="Main">
-  <div class="wrap">
-    <a class="brand" href="#top" aria-label="Atlas Grand Hotel home"><img src="img/logo-gold.png" alt="Atlas Grand Hotel"><span>Atlas Grand</span></a>
-    <ul>
-      <li><a href="#rooms">Rooms</a></li>
-      <li><a href="#groups">Wedding guests</a></li>
-      <li><a href="#inside">The hotel</a></li>
-      <li><a href="#reviews">Reviews</a></li>
-      <li><a href="#visit">Location</a></li>
+<header class="nav" id="nav">
+  <div class="bar-in">
+    <ul class="caps">
+      <li><a class="ulink" href="#location">Location</a></li>
+      <li><a class="ulink" href="#jacuzzi">Jacuzzi Room</a></li>
+      <li><a class="ulink" href="#rooms">Rooms</a></li>
+      <li><a class="ulink" href="#weddings">Weddings</a></li>
     </ul>
-    <a class="btn btn-primary" href="#" data-wa="stay" data-track="whatsapp"><svg><use href="#i-wa"/></svg>Book on WhatsApp</a>
+    <a class="mark" href="#top">Atlas Grand</a>
+    <a class="book caps ulink" href="#" data-wa="stay" data-track="whatsapp">Book on WhatsApp</a>
   </div>
-</nav>
+</header>
 
 <main id="top">
-  <section class="hero" aria-label="Atlas Grand Hotel">
-    <img src="img/king-tufted.jpg" srcset="img/king-tufted-sm.jpg 900w, img/king-tufted.jpg 2000w" sizes="100vw" alt="Superior King room at Atlas Grand Hotel with a tufted headboard, sofa and marble floor" fetchpriority="high">
-    <div class="wrap">
-      <p class="eyebrow" style="color:#E3C795">F-7 Markaz, Islamabad</p>
-      <h1>Newly renovated rooms in the heart of Islamabad</h1>
-      <p>Stay steps from Jinnah Super Market, with 24-hour check-in, a cooked breakfast and free parking. Message us for today's best rate.</p>
-      <div class="actions">
-        <a class="btn btn-primary" href="#" data-wa="stay" data-track="whatsapp"><svg><use href="#i-wa"/></svg>Check availability on WhatsApp</a>
-        <a class="btn btn-ghost" href="tel:+923111805555" data-track="call"><svg><use href="#i-call"/></svg>Call 0311 1805555</a>
-      </div>
-      <div class="facts">
-        <div><b>9.1</b>location score on Booking.com</div>
-        <div><b>24h</b>check-in and check-out</div>
-        <div><b>32 km</b>from Islamabad Airport</div>
+  <section class="hero">
+    <img src="img/corridor.jpg" srcset="img/corridor-sm.jpg 900w, img/corridor.jpg 2000w" sizes="100vw" alt="Renovated corridor at Atlas Grand Hotel with gold wall lights and a marble floor" fetchpriority="high">
+    <div class="hero-mark" aria-hidden="true">
+      <span>Atlas</span>
+      <img src="img/logo-gold.png" alt="">
+      <span>Grand</span>
+    </div>
+    <div class="hero-foot">
+      <h1>Atlas Grand Hotel. Newly renovated rooms in the heart of F-7, Islamabad.</h1>
+      <div class="hero-right">
+        <span class="caps">Bhittai Road, F-7 Markaz<br>Islamabad</span>
+        <a class="btn btn-fill" href="#" data-wa="stay" data-track="whatsapp"><svg><use href="#i-wa"/></svg>Book on WhatsApp</a>
       </div>
     </div>
   </section>
 
-  <section class="screen on-light" id="location">
-    <div class="wrap split">
-      <div>
-        <p class="eyebrow">Where you'll stay</p>
-        <h2>Central F-7, walking distance from everything</h2>
-        <p class="lede">Atlas Grand sits on Bhittai Road in F-7 Markaz, beside Jinnah Super Market's cafés, restaurants and shops. Weddings, meetings and the city's sights are a short drive away.</p>
-        <ul class="near">
-          <li><span>Jinnah Super Market</span><span>On the doorstep</span></li>
-          <li><span>Saidpur Village</span><span>3.5 km</span></li>
-          <li><span>Fatima Jinnah Park</span><span>4.5 km</span></li>
-          <li><span>Pakistan Monument</span><span>5 km</span></li>
-          <li><span>Margalla Hills National Park</span><span>9 km</span></li>
-        </ul>
-        <div class="actions">
-          <a class="btn btn-primary" href="#" data-wa="stay" data-track="whatsapp"><svg><use href="#i-wa"/></svg>Book on WhatsApp</a>
-          <a class="btn btn-ghost" href="#visit">Get directions</a>
+  <section class="intro pad">
+    <div class="wrap">
+      <div class="rv">
+        <p class="caps label">Atlas Grand, F-7</p>
+        <p class="lead">A newly renovated hotel on the main road of F-7 Markaz, Islamabad's most sought-after sector. Walk to Safa Gold Mall and Jinnah Super, and reach Faisal Mosque in eight minutes.</p>
+        <div class="stats">
+          <div class="stat"><b>9.1</b><span>Location score, Booking.com</span></div>
+          <div class="stat"><b>6 min</b><span>Walk to Safa Gold Mall</span></div>
+          <div class="stat"><b>24h</b><span>Check-in, any time</span></div>
         </div>
       </div>
-      <div class="loc-photos">
-        <div class="frame"><img loading="lazy" src="img/facade-sm.jpg" alt="Atlas Grand Hotel's illuminated facade at night on Bhittai Road"></div>
-        <div class="frame"><img loading="lazy" src="img/entrance-sm.jpg" alt="Glass entrance doors under the ATLAS sign"></div>
+      <div class="intro-photos rv">
+        <div class="frame f1"><img loading="lazy" src="img/lobby-sm.jpg" alt="Reception with marble floor, curved sofas and the backlit AG sign"></div>
+        <div class="frame f2"><img loading="lazy" src="img/facade-sm.jpg" alt="The illuminated Atlas Grand Hotel facade on Bhittai Road at night"></div>
       </div>
     </div>
   </section>
 
-  <section class="rooms" id="rooms">
+  <section class="loc pad" id="location">
+    <div class="wrap loc-grid">
+      <div class="rv">
+        <p class="caps label">The location</p>
+        <h2>Islamabad, minutes in every direction</h2>
+        <p class="body">We sit in the middle of F-7, between the Margalla Hills and the city's monuments. Drive times are from our door, by Google Maps.</p>
+        <ol class="places" id="places">
+          <li data-k="safa"><span class="n">01</span><strong>Safa Gold Mall</strong><span class="t">6 min walk</span></li>
+          <li data-k="cent"><span class="n">02</span><strong>The Centaurus</strong><span class="t">6 min drive</span></li>
+          <li data-k="mon"><span class="n">03</span><strong>Pakistan Monument</strong><span class="t">6 min drive</span></li>
+          <li data-k="fais"><span class="n">04</span><strong>Faisal Mosque</strong><span class="t">8 min drive</span></li>
+          <li data-k="dam"><span class="n">05</span><strong>Daman-e-Koh, Margalla Hills</strong><span class="t">14 min drive</span></li>
+        </ol>
+        <a class="btn btn-fill" href="https://www.google.com/maps/search/?api=1&query=Atlas+Grand+Hotel+F-7+Markaz+Islamabad" target="_blank" rel="noopener" data-track="directions">Open in Google Maps</a>
+      </div>
+
+      <div class="stage rv" id="stage" aria-label="Map of Islamabad showing Atlas Grand Hotel in F-7 and nearby landmarks">
+        <div class="plane" id="plane">
+          <div class="shadow"></div>
+          <svg viewBox="0 0 800 800" aria-hidden="true">
+            <defs>
+              <pattern id="grid" width="64" height="64" patternUnits="userSpaceOnUse" patternTransform="rotate(-33)">
+                <path d="M64 0H0V64" fill="none" stroke="rgba(255,236,222,.16)" stroke-width="1"/>
+              </pattern>
+              <linearGradient id="hills" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#8E4A30"/><stop offset="1" stop-color="#A9583A"/>
+              </linearGradient>
+            </defs>
+            <rect x="0" y="0" width="800" height="800" rx="28" fill="#CB7B59"/>
+            <rect x="0" y="0" width="800" height="800" rx="28" fill="url(#grid)"/>
+            <!-- Margalla Hills -->
+            <path d="M0 0H800V62C700 70 620 96 520 104C430 112 360 138 260 150C180 160 90 168 0 182Z" fill="url(#hills)"/>
+            <path d="M0 150C90 140 170 128 260 120C360 108 430 86 520 74C620 62 700 44 800 36" fill="none" stroke="rgba(255,226,206,.25)" stroke-width="1.5"/>
+            <path d="M0 118C90 108 170 98 260 90C360 80 430 58 520 46C620 34 700 20 800 14" fill="none" stroke="rgba(255,226,206,.18)" stroke-width="1.5"/>
+            <text x="560" y="52" fill="rgba(255,236,222,.55)" font-family="Jost" font-size="14" letter-spacing="5">MARGALLA HILLS</text>
+            <!-- Jinnah Avenue and Margalla Road -->
+            <path d="M120 684L760 269" stroke="rgba(255,241,230,.35)" stroke-width="5" fill="none"/>
+            <text x="600" y="368" fill="rgba(255,236,222,.5)" font-family="Jost" font-size="12" letter-spacing="4" transform="rotate(-33 600 368)">JINNAH AVENUE</text>
+            <path d="M0 196C120 186 240 172 360 156C480 140 620 118 800 100" stroke="rgba(255,241,230,.3)" stroke-width="4" fill="none"/>
+            <!-- F-7 sector -->
+            <g transform="rotate(-33 426 362)"><rect x="356" y="292" width="140" height="140" fill="rgba(255,236,222,.12)" stroke="rgba(255,236,222,.45)" stroke-dasharray="4 6"/></g>
+            <text x="452" y="420" fill="rgba(255,241,230,.8)" font-family="Jost" font-size="15" letter-spacing="4">F-7</text>
+            <!-- routes -->
+            <path class="route" data-k="safa" d="M426 362 Q440 340 444 332"/>
+            <path class="route" data-k="cent" d="M426 362 Q390 440 373 520"/>
+            <path class="route" data-k="mon"  d="M426 362 Q560 520 592 728"/>
+            <path class="route" data-k="fais" d="M426 362 Q300 250 218 193"/>
+            <path class="route" data-k="dam"  d="M426 362 Q470 240 455 78"/>
+          </svg>
+          <div class="pin home left" style="left:53.25%;top:45.25%"><div class="dot"></div><div class="up"><div class="stem"></div><div class="tag"><img src="img/logo-peach.png" alt="">Atlas Grand</div></div></div>
+          <div class="pin tall" data-k="safa" style="left:55.5%;top:41.5%"><div class="dot"></div><div class="up"><div class="stem"></div><div class="tag">Safa Gold Mall <i>6 min</i></div></div></div>
+          <div class="pin" data-k="cent" style="left:46.6%;top:65%"><div class="dot"></div><div class="up"><div class="stem"></div><div class="tag">The Centaurus <i>6 min</i></div></div></div>
+          <div class="pin left" data-k="mon"  style="left:74%;top:91%"><div class="dot"></div><div class="up"><div class="stem"></div><div class="tag">Pakistan Monument <i>6 min</i></div></div></div>
+          <div class="pin left" data-k="fais" style="left:27.25%;top:24.1%"><div class="dot"></div><div class="up"><div class="stem"></div><div class="tag">Faisal Mosque <i>8 min</i></div></div></div>
+          <div class="pin" data-k="dam"  style="left:56.9%;top:9.75%"><div class="dot"></div><div class="up"><div class="stem"></div><div class="tag">Daman-e-Koh <i>14 min</i></div></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="roof pad">
     <div class="wrap">
-      <p class="eyebrow">Rooms</p>
-      <h2>Choose your room</h2>
-      <p class="lede">Every room has air conditioning, a flat-screen TV, a minibar, a coffee machine, free Wi-Fi and a private bathroom.</p>
-      <div class="room-grid">
-        <a class="room" href="#" data-wa="room" data-room="Deluxe King Room" data-track="whatsapp">
-          <div class="frame"><img loading="lazy" src="img/king-classic-sm.jpg" alt="Deluxe King Room with a panelled headboard, sofa and wall TV"></div>
-          <div class="room-body">
-            <h3>Deluxe King Room</h3>
-            <p class="room-meta">56 m² · King bed · Balcony · City view</p>
-            <div class="room-foot"><span class="room-meta">Rates confirmed on WhatsApp</span><span class="link">Ask about this room</span></div>
-          </div>
-        </a>
-        <a class="room" href="#" data-wa="room" data-room="Superior King Room" data-track="whatsapp">
-          <div class="frame"><img loading="lazy" src="img/king-sofa-sm.jpg" alt="Superior King Room with a sofa corner, rug and floor-length curtains"></div>
-          <div class="room-body">
-            <h3>Superior King Room</h3>
-            <p class="room-meta">65 m² · King bed · Sitting area · Mountain view</p>
-            <div class="room-foot"><span class="room-meta">Rates confirmed on WhatsApp</span><span class="link">Ask about this room</span></div>
-          </div>
-        </a>
-        <a class="room" href="#" data-wa="room" data-room="King Room with Garden View" data-track="whatsapp">
-          <div class="frame"><img loading="lazy" src="img/king-lounge-sm.jpg" alt="King Room with Garden View with a two-seat sofa, rug and wooden bed"></div>
-          <div class="room-body">
-            <h3>King Room with Garden View</h3>
-            <p class="room-meta">70 m² · Extra-large king bed · Balcony · Garden view</p>
-            <div class="room-foot"><span class="room-meta">Rates confirmed on WhatsApp</span><span class="link">Ask about this room</span></div>
-          </div>
-        </a>
-        <a class="room" href="#" data-wa="room" data-room="Large Double Room" data-track="whatsapp">
-          <div class="frame"><img loading="lazy" src="img/king-leather-sm.jpg" alt="Large Double Room with a caramel leather bed, pendant lights and sofa"></div>
-          <div class="room-body">
-            <h3>Large Double Room</h3>
-            <p class="room-meta">Double bed · Breakfast included</p>
-            <div class="room-foot"><span class="room-meta">Rates confirmed on WhatsApp</span><span class="link">Ask about this room</span></div>
-          </div>
-        </a>
+      <div class="roof-photos rv">
+        <div class="frame"><img loading="lazy" src="img/entrance-sm.jpg" alt="Glass entrance doors under the ATLAS sign on Bhittai Road"></div>
+        <div class="frame"><img loading="lazy" src="img/flowers-sm.jpg" alt="Flowers on a marble plinth in a lit niche in the lobby"></div>
       </div>
-      <p class="rates-note">Message us on WhatsApp for availability and today's rate for your dates. A room with a private jacuzzi is also available.</p>
+      <div class="rv">
+        <p class="caps label">Right on the main road</p>
+        <h2 style="margin:20px 0 22px">Everything you need, under one roof</h2>
+        <p class="body">Our building on Bhittai Road also houses a large bakery, a popular salon and restaurants. Jinnah Super's cafés and Safa Gold Mall are a short walk away.</p>
+        <ul>
+          <li><span>Bakery, salon and restaurants</span><span>Same building</span></li>
+          <li><span>Jinnah Super Market</span><span>On the doorstep</span></li>
+          <li><span>Safa Gold Mall</span><span>400 m, 6 min walk</span></li>
+          <li><span>Islamabad International Airport</span><span>About 40 min drive</span></li>
+        </ul>
+        <a class="btn btn-fill" href="#" data-wa="stay" data-track="whatsapp"><svg><use href="#i-wa"/></svg>Check availability</a>
+      </div>
     </div>
   </section>
 
-  <section class="screen on-light" id="groups">
-    <div class="wrap split">
-      <div>
-        <p class="eyebrow">Wedding season</p>
-        <h2>Rooms for your wedding guests, together on one floor</h2>
-        <p class="lede">Hosting a baraat or walima in Islamabad? Book a block of rooms for family flying in from Karachi, Lahore or abroad, with two-bed rooms for families travelling together.</p>
-        <ul class="checks">
+  <section class="jac pad" id="jacuzzi">
+    <div class="wrap">
+      <div class="jac-photos rv">
+        <div class="frame"><img loading="lazy" src="img/jacuzzi-sm.jpg" alt="Private corner jacuzzi with two headrests in the Jacuzzi Room"></div>
+        <div class="frame"><img loading="lazy" src="img/jacuzzi-amenities-sm.jpg" alt="Atlas Grand bath amenities and fresh towels beside the jacuzzi"></div>
+      </div>
+      <div class="rv">
+        <p class="caps label">The Jacuzzi Room</p>
+        <h2>A private jacuzzi, in the middle of F-7</h2>
+        <p class="body">Our Jacuzzi Room has its own two-person whirlpool tub, a rare find in this part of Islamabad. Made for anniversaries, honeymoons and slow weekends.</p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:32px">
+          <a class="btn btn-fill" href="#" data-wa="room" data-room="Jacuzzi Room" data-track="whatsapp"><svg><use href="#i-wa"/></svg>Ask about the Jacuzzi Room</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="rooms pad" id="rooms">
+    <div class="wrap">
+      <div class="head rv">
+        <p class="caps label">Rooms</p>
+        <p class="lead">Marble floors, warm lighting and soft linen in every room, with a minibar, coffee machine, flat-screen TV and free Wi-Fi. Rates are confirmed on WhatsApp.</p>
+      </div>
+      <div class="room-list">
+        <a class="room rv" href="#" data-wa="room" data-room="Superior King Room" data-track="whatsapp">
+          <div class="frame"><img loading="lazy" src="img/king-tufted-sm.jpg" alt="Superior King Room with a tall tufted headboard and sofa"></div>
+          <h3>Superior King Room</h3><p class="meta">65 m² · King bed · Sitting area</p><span class="ask caps"><span class="ulink">Ask about this room</span></span>
+        </a>
+        <a class="room rv" href="#" data-wa="room" data-room="King Room with Garden View" data-track="whatsapp">
+          <div class="frame"><img loading="lazy" src="img/king-lounge-sm.jpg" alt="King Room with Garden View with a sofa, rug and wooden bed"></div>
+          <h3>King Room with Garden View</h3><p class="meta">70 m² · Extra-large king bed · Balcony</p><span class="ask caps"><span class="ulink">Ask about this room</span></span>
+        </a>
+        <a class="room rv" href="#" data-wa="room" data-room="Deluxe King Room" data-track="whatsapp">
+          <div class="frame"><img loading="lazy" src="img/king-classic-sm.jpg" alt="Deluxe King Room with a panelled headboard and wall TV"></div>
+          <h3>Deluxe King Room</h3><p class="meta">56 m² · King bed · City view</p><span class="ask caps"><span class="ulink">Ask about this room</span></span>
+        </a>
+        <a class="room rv" href="#" data-wa="room" data-room="Large Double Room" data-track="whatsapp">
+          <div class="frame"><img loading="lazy" src="img/king-leather-sm.jpg" alt="Large Double Room with a caramel leather bed and pendant lights"></div>
+          <h3>Large Double Room</h3><p class="meta">Double bed · Breakfast included</p><span class="ask caps"><span class="ulink">Ask about this room</span></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="interiors pad">
+    <div class="wrap">
+      <div class="int-head rv">
+        <p class="caps label">Renovated interiors</p>
+        <p class="lead">Rattan and walnut, hammered metal ceilings, marble underfoot. The whole hotel has been redesigned, from the lobby to the last corridor.</p>
+      </div>
+      <div class="collage rv">
+        <div class="frame c1"><img loading="lazy" src="img/lounge-chairs-sm.jpg" alt="Lounge chairs beneath a ring chandelier"></div>
+        <div class="frame c2"><img loading="lazy" src="img/rattan-sm.jpg" alt="Rattan screens and plants in the lounge"></div>
+        <div class="frame c3"><img loading="lazy" src="img/ag-sign-sm.jpg" alt="Backlit Atlas Grand monogram"></div>
+        <div class="frame c4"><img loading="lazy" src="img/chandelier-sm.jpg" alt="Sculptural ring chandelier under a hammered metal ceiling"></div>
+        <div class="frame c5"><img loading="lazy" src="img/bed-detail-sm.jpg" alt="Rattan headboard and brass lamp against a sage wall"></div>
+        <div class="frame c6"><img loading="lazy" src="img/door-panel-sm.jpg" alt="Digital room panel outside an Executive room"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wed pad" id="weddings">
+    <div class="wrap">
+      <div class="rv">
+        <p class="caps label">Wedding season</p>
+        <h2 style="margin:20px 0 22px">Rooms for your wedding guests, together</h2>
+        <p class="body">Hosting a baraat or walima in Islamabad? Book a block of rooms for family arriving from Karachi, Lahore or abroad, with twin and two-bed rooms for families.</p>
+        <ul>
           <li>Twin, double and two-bed family rooms</li>
           <li>Group rates for multiple rooms, confirmed on WhatsApp</li>
           <li>24-hour front desk for late arrivals</li>
           <li>Free parking for guests' cars</li>
         </ul>
-        <div class="actions">
-          <a class="btn btn-primary" href="#" data-wa="group" data-track="whatsapp"><svg><use href="#i-wa"/></svg>Ask for group rates</a>
-          <a class="btn btn-ghost" href="tel:+923111805555" data-track="call"><svg><use href="#i-call"/></svg>Call the front desk</a>
-        </div>
+        <a class="btn btn-fill" href="#" data-wa="group" data-track="whatsapp"><svg><use href="#i-wa"/></svg>Ask for group rates</a>
       </div>
-      <div class="group-grid">
-        <div class="frame"><img loading="lazy" src="img/family-king-sm.jpg" alt="Family room with a king bed, a double bed and an armchair"></div>
-        <div class="frame"><img loading="lazy" src="img/twin-gold-sm.jpg" alt="Twin room with two beds and warm wood panelling"></div>
-        <div class="frame"><img loading="lazy" src="img/family-white-sm.jpg" alt="Room with a king bed and a single bed in cream tones"></div>
+      <div class="wed-grid rv">
+        <div class="frame"><img loading="lazy" src="img/family-king-sm.jpg" alt="Family room with a king bed and a double bed"></div>
+        <div class="frame"><img loading="lazy" src="img/twin-gold-sm.jpg" alt="Twin room with two beds and wood panelling"></div>
         <div class="frame"><img loading="lazy" src="img/double-double-sm.jpg" alt="Room with two double beds and a tea station"></div>
+        <div class="frame"><img loading="lazy" src="img/family-white-sm.jpg" alt="Room with a king bed and a single bed in cream tones"></div>
       </div>
     </div>
   </section>
 
-  <section class="dark" id="inside">
+  <section class="details pad">
     <div class="wrap">
-      <p class="eyebrow">The hotel</p>
-      <h2>Renovated from the lobby up</h2>
-      <p class="lede">Marble floors, warm lighting, rattan and walnut. The whole hotel has been redesigned, not just the rooms.</p>
-      <div class="mosaic">
-        <div class="frame tall"><img loading="lazy" src="img/lobby-sm.jpg" alt="Reception desk with backlit AG sign"></div>
-        <div class="frame wide"><img loading="lazy" src="img/corridor-sm.jpg" alt="Corridor with gold wall lights and marble floor"></div>
-        <div class="frame tall"><img loading="lazy" src="img/rattan-sm.jpg" alt="Rattan screens and plants in the lounge"></div>
-        <div class="frame"><img loading="lazy" src="img/chandelier-sm.jpg" alt="Sculptural ring chandelier under a hammered metal ceiling"></div>
-        <div class="frame"><img loading="lazy" src="img/flowers-sm.jpg" alt="Flowers on a marble plinth in a lit niche"></div>
-        <div class="frame wide"><img loading="lazy" src="img/lounge-chairs-sm.jpg" alt="Lounge chairs by a curtained window"></div>
-        <div class="frame"><img loading="lazy" src="img/ag-sign-sm.jpg" alt="Backlit Atlas Grand Hotel monogram sign"></div>
-        <div class="frame"><img loading="lazy" src="img/bed-detail-sm.jpg" alt="Rattan headboard, brass lamp and sage green wall in a guest room"></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="screen on-light" id="details">
-    <div class="wrap split">
-      <div class="detail-grid">
+      <div class="strip rv">
         <div class="frame"><img loading="lazy" src="img/breakfast-sm.jpg" alt="Cooked breakfast with fresh juices served in the room"></div>
         <div class="frame"><img loading="lazy" src="img/amenities-gold-sm.jpg" alt="Atlas Grand shampoo, hand wash and body wash"></div>
         <div class="frame"><img loading="lazy" src="img/minibar-sm.jpg" alt="Minibar tray with drinks and snacks"></div>
-        <div class="frame"><img loading="lazy" src="img/jacuzzi-sm.jpg" alt="Corner jacuzzi with headrests"></div>
-        <div class="frame"><img loading="lazy" src="img/wardrobe-sm.jpg" alt="Walnut wardrobe with an in-room safe and tea station"></div>
-        <div class="frame"><img loading="lazy" src="img/welcome-cards-sm.jpg" alt="Welcome cards and rolled towels on a tray"></div>
       </div>
-      <div>
-        <p class="eyebrow">Your stay</p>
-        <h2>Breakfast, service and the small things</h2>
-        <p class="lede">Guests on Booking.com rate our breakfast "exceptional". Continental, American and full English options, served in the dining area or in your room.</p>
+      <div class="rv">
+        <p class="caps label">Your stay</p>
+        <h2 style="margin:20px 0 22px">Breakfast, service and the small things</h2>
+        <p class="body">Guests on Booking.com rate our breakfast "exceptional". Continental, American and full English, served downstairs or in your room.</p>
         <ul class="amen">
-          <li>Breakfast in the room</li>
-          <li>Room service</li>
-          <li>24-hour front desk</li>
-          <li>Private check-in</li>
-          <li>Free valet parking</li>
-          <li>Free Wi-Fi</li>
-          <li>In-room safe</li>
-          <li>Daily housekeeping</li>
-          <li>Tour desk</li>
-          <li>Luggage storage</li>
+          <li>Breakfast in the room</li><li>Room service</li><li>24-hour front desk</li><li>Private check-in</li><li>Free valet parking</li>
+          <li>Free Wi-Fi</li><li>In-room safe</li><li>Daily housekeeping</li><li>Tour desk</li><li>Luggage storage</li>
         </ul>
       </div>
     </div>
   </section>
 
-  <section class="rooms" id="reviews">
+  <section class="reviews pad" id="reviews">
     <div class="wrap">
-      <p class="eyebrow">Guest reviews</p>
-      <h2>Rated 8.0 by 256 guests on Booking.com</h2>
-      <div class="scores">
+      <p class="caps label rv">Guest reviews</p>
+      <h2 class="rv" style="margin-top:20px">What our guests say</h2>
+      <div class="scores rv">
         <div><b>9.1</b><span>Location</span></div>
         <div><b>8.7</b><span>Staff</span></div>
         <div><b>8.3</b><span>Cleanliness</span></div>
-        <div><b>8.3</b><span>Comfort</span></div>
+        <div><b>8.0</b><span>Overall, 256 reviews</span></div>
       </div>
       <div class="quotes">
-        <blockquote class="quote"><p>"The room was clean, well-furnished, and thoughtfully designed to provide comfort."</p><cite>Akram, Pakistan · Booking.com</cite></blockquote>
-        <blockquote class="quote"><p>"A great combination of wonderful decoration and comfortable bedrooms."</p><cite>M. Showkat · Google</cite></blockquote>
-        <blockquote class="quote"><p>"Excellent location. The staff was very cooperative and supportive."</p><cite>Farzana, Saudi Arabia · Booking.com</cite></blockquote>
+        <blockquote class="quote rv"><p>"The room was clean, well-furnished, and thoughtfully designed to provide comfort."</p><cite>Akram, Pakistan · Booking.com</cite></blockquote>
+        <blockquote class="quote rv"><p>"A great combination of wonderful decoration and comfortable bedrooms."</p><cite>M. Showkat · Google</cite></blockquote>
+        <blockquote class="quote rv"><p>"Excellent location. The staff was very cooperative and supportive."</p><cite>Farzana, Saudi Arabia · Booking.com</cite></blockquote>
       </div>
     </div>
   </section>
 
-  <section class="screen on-light close" id="visit">
-    <div class="wrap split">
-      <div>
-        <p class="eyebrow">Plan your stay</p>
+  <section class="visit pad" id="visit">
+    <div class="wrap">
+      <div class="rv">
+        <p class="caps label">Plan your stay</p>
         <p class="big">Bhittai Road,<br>F-7 Markaz,<br>Islamabad</p>
         <ul class="info">
-          <li><span>Check-in</span><span>Any time, 24 hours</span></li>
-          <li><span>Check-out</span><span>Any time, 24 hours</span></li>
+          <li><span>Check-in and check-out</span><span>24 hours</span></li>
           <li><span>Parking</span><span>Free, with valet</span></li>
           <li><span>Reservations</span><span>0311 1805555</span></li>
         </ul>
-        <div class="actions">
-          <a class="btn btn-primary" href="#" data-wa="stay" data-track="whatsapp"><svg><use href="#i-wa"/></svg>Book on WhatsApp</a>
-          <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&query=Atlas+Grand+Hotel+F-7+Markaz+Islamabad" target="_blank" rel="noopener" data-track="directions">Get directions</a>
+        <div style="display:flex;gap:12px;flex-wrap:wrap">
+          <a class="btn btn-fill" href="#" data-wa="stay" data-track="whatsapp"><svg><use href="#i-wa"/></svg>Book on WhatsApp</a>
+          <a class="btn btn-line" href="tel:+923111805555" data-track="call"><svg><use href="#i-call"/></svg>Call us</a>
         </div>
       </div>
-      <iframe class="map" title="Map showing Atlas Grand Hotel in F-7 Markaz, Islamabad" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Atlas+Grand+Hotel,+Bhittai+Road,+F-7+Markaz,+Islamabad&output=embed"></iframe>
+      <iframe class="map rv" title="Map showing Atlas Grand Hotel in F-7 Markaz, Islamabad" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Atlas+Grand+Hotel,+Bhittai+Road,+F-7+Markaz,+Islamabad&output=embed"></iframe>
     </div>
   </section>
 </main>
 
 <footer>
   <div class="wrap">
-    <img src="img/logo-gold.png" alt="Atlas Grand Hotel">
-    <span>Atlas Grand Hotel · Jinnah Super Market, Bhittai Road, F-7 Markaz, Islamabad</span>
+    <span class="caps">Atlas Grand Hotel</span>
+    <span>Jinnah Super Market, Bhittai Road, F-7 Markaz, Islamabad</span>
     <span>© 2026 Atlas Grand Hotel</span>
   </div>
 </footer>
 
-<div class="bar">
-  <a class="btn btn-primary" href="#" data-wa="stay" data-track="whatsapp"><svg><use href="#i-wa"/></svg>WhatsApp</a>
-  <a class="btn btn-ghost" href="tel:+923111805555" data-track="call"><svg><use href="#i-call"/></svg>Call</a>
+<div class="mbar">
+  <a class="btn btn-fill" href="#" data-wa="stay" data-track="whatsapp"><svg><use href="#i-wa"/></svg>WhatsApp</a>
+  <a class="btn btn-line" href="tel:+923111805555" data-track="call"><svg><use href="#i-call"/></svg>Call</a>
 </div>
 
 <script>
@@ -458,16 +582,44 @@ document.querySelectorAll("[data-wa]").forEach(function(a){
   a.target = "_blank"; a.rel = "noopener";
 });
 
-/* Conversion tracking. Paste the conversion labels from Google Ads, e.g. "AW-1234567890/AbC-dEfGhIj". */
+/* Conversion tracking (Google Ads). */
 var AG_CONVERSIONS = { whatsapp: "AW-16732805587/rt7CCJnMosUdENOz6ao-", call: "AW-16732805587/jc3oCJzMosUdENOz6ao-" };
 document.addEventListener("click", function(e){
   var a = e.target.closest("[data-track]"); if(!a) return;
   var type = a.dataset.track;
-  window.dataLayer = window.dataLayer || [];
-    if (typeof window.gtag === "function" && AG_CONVERSIONS[type]) {
+  if (typeof window.gtag === "function" && AG_CONVERSIONS[type]) {
     window.gtag("event", "conversion", { send_to: AG_CONVERSIONS[type] });
   }
 });
+
+/* Nav turns solid after the hero. */
+var nav = document.getElementById("nav");
+function onScroll(){ nav.classList.toggle("solid", window.scrollY > window.innerHeight * 0.8); }
+window.addEventListener("scroll", onScroll, {passive:true}); onScroll();
+
+/* Gentle reveal on scroll. */
+if ("IntersectionObserver" in window) {
+  var io = new IntersectionObserver(function(es){ es.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); } }); }, {rootMargin:"0px 0px -8% 0px"});
+  document.querySelectorAll(".rv").forEach(function(el){ io.observe(el); });
+} else { document.querySelectorAll(".rv").forEach(function(el){ el.classList.add("in"); }); }
+
+/* Location map: cycle through landmarks, list and map stay in sync. */
+(function(){
+  var keys = ["safa","cent","mon","fais","dam"], i = 0, timer = null;
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function show(k){
+    document.querySelectorAll("[data-k]").forEach(function(el){ el.classList.toggle("on", el.dataset.k === k); });
+  }
+  function next(){ show(keys[i]); i = (i + 1) % keys.length; }
+  function start(){ if(!reduce && !timer) timer = setInterval(next, 3000); }
+  function stop(){ clearInterval(timer); timer = null; }
+  next(); start();
+  document.querySelectorAll("#places li").forEach(function(li){
+    li.addEventListener("mouseenter", function(){ stop(); show(li.dataset.k); i = (keys.indexOf(li.dataset.k) + 1) % keys.length; });
+    li.addEventListener("click", function(){ stop(); show(li.dataset.k); });
+    li.addEventListener("mouseleave", start);
+  });
+})();
 </script>
 </body>
 </html>

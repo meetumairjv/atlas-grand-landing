@@ -141,6 +141,7 @@ section{position:relative}
 .places li .n{font:500 13px var(--sans);color:#FFE2CF}
 .places li .t{font-size:15px;color:#FFE2CF;white-space:nowrap}
 .places li strong{font:500 21px/1.2 var(--serif)}
+.places-hint{display:none}
 .places li.on{background:rgba(255,240,228,.12);padding-left:12px}
 .loc .btn-fill{background:#FFF1E6;color:var(--terra-dk)}
 .loc .btn-fill:hover{background:#fff}
@@ -429,7 +430,9 @@ footer{background:#B57456;color:#FFFFFF;padding:72px 0 0;font-size:14px}
   .loc-grid>.rv:first-child{display:contents}
   .loc .label{order:1}.loc h2{order:2}.loc p.body{order:3}
   .loc .stage{order:4;width:100vw;max-width:none;margin:8px calc(50% - 50vw) 28px}
-  .loc .places{order:5}
+  .loc .places-hint{order:5;display:flex;align-items:center;gap:10px;font-size:11px;color:#FFE2CF;margin:0 0 12px}
+  .loc .desk-copy{display:none}
+  .loc .places{order:5;margin-top:0}
   .loc-grid>.rv:first-child>.btn{order:6;align-self:flex-start}
   .stage canvas.gl{border-radius:0}
   /* 7. Opening photos: tall lobby on the right, facade on the left, tops aligned */
@@ -525,7 +528,8 @@ footer{background:#B57456;color:#FFFFFF;padding:72px 0 0;font-size:14px}
       <div class="rv">
         <p class="caps label">The location</p>
         <h2>Islamabad, minutes in every direction</h2>
-        <p class="body">We sit in the middle of F-7, with the Margalla Hills behind us, Faisal Mosque to the west and Parliament to the east. Drag the map to look around, or tap a place to see the way. Drive times are from our door, by Google Maps.</p>
+        <p class="body">We sit in the middle of F-7, with the Margalla Hills behind us, Faisal Mosque to the west and Parliament to the east. <span class="desk-copy">Drag the map to look around, or tap a place to see the way. </span>Drive times are from our door, by Google Maps.</p>
+        <p class="caps places-hint">Tap a place to find its distance from Atlas Grand</p>
         <ol class="places" id="places">
           <li data-k="safa"><span class="n">01</span><strong>Safa Gold Mall</strong><span class="t">6 min walk</span></li>
           <li data-k="cent"><span class="n">02</span><strong>The Centaurus</strong><span class="t">6 min drive</span></li>

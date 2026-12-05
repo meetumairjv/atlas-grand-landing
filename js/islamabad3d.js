@@ -441,6 +441,13 @@ export function init(stage, opts = {}) {
   controls.minPolarAngle = 0.55; controls.maxPolarAngle = 1.15;
   controls.autoRotate = !reduce; controls.autoRotateSpeed = 0.35;
   controls.enabled = fine;
+  if (!fine) {
+    // Touch screens: the map is display-only so the page always scrolls; the list below drives it
+    renderer.domElement.style.pointerEvents = 'none';
+    renderer.domElement.style.touchAction = 'auto';
+    layer.style.pointerEvents = 'none';
+    layer.querySelectorAll('.gl-tag').forEach(t => { t.style.pointerEvents = 'none'; });
+  }
   controls.update();
 
   // State

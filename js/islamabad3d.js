@@ -392,12 +392,12 @@ export function init(stage, opts = {}) {
   })();
   const pinGeo = new THREE.ExtrudeGeometry(pinShape, { depth: 0.03, bevelEnabled: true, bevelThickness: 0.016, bevelSize: 0.016, bevelSegments: 5, curveSegments: 40 });
   pinGeo.translate(0, 0, -0.015);
-  const pinFace = new THREE.MeshStandardMaterial({ color: C.ink, roughness: 0.32, metalness: 0.35 });
-  const pinRim = new THREE.MeshStandardMaterial({ color: C.gold, emissive: C.gold, emissiveIntensity: 0.35, roughness: 0.3, metalness: 0.55 });
+  const pinFace = new THREE.MeshStandardMaterial({ color: C.hillLo, emissive: C.hillLo, emissiveIntensity: 0.15, roughness: 0.45, metalness: 0.05 });
+  const pinRim = new THREE.MeshStandardMaterial({ color: C.hillHi, emissive: C.hillHi, emissiveIntensity: 0.1, roughness: 0.4, metalness: 0.2 });
   const pin = new THREE.Mesh(pinGeo, [pinFace, pinRim]);
   const pinRing = new THREE.Mesh(new THREE.TorusGeometry(0.13 * 0.52, 0.016, 16, 48), pinRim);
   pinRing.position.y = 0.27; pin.add(pinRing);
-  const pinGem = new THREE.Mesh(new THREE.SphereGeometry(0.03, 24, 16), new THREE.MeshStandardMaterial({ color: 0xFFF1E6, emissive: 0xFFE7CF, emissiveIntensity: 0.5, roughness: 0.4 }));
+  const pinGem = new THREE.Mesh(new THREE.SphereGeometry(0.03, 24, 16), new THREE.MeshStandardMaterial({ color: 0xFFFFFF, emissive: 0xFFF4EA, emissiveIntensity: 0.7, roughness: 0.4 }));
   pinGem.position.y = 0.27; pin.add(pinGem);
   const pinTurn = new THREE.Group(); pin.position.y = 0.03; pin.scale.setScalar(1.8); pinTurn.add(pin);
   hotel.add(pinTurn); shadowed(hotel);

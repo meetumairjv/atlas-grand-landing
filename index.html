@@ -79,6 +79,8 @@ p.body{color:var(--muted);max-width:520px}
 .btn-line:hover{background:rgba(255,255,255,.12)}
 .ulink{text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .3s;padding-bottom:2px}
 .ulink:hover{background-size:100% 1px}
+.credit{color:inherit;font-weight:600;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;transition:opacity .2s}
+.credit:hover{opacity:.75}
 
 /* nav */
 .nav{position:fixed;inset:0 0 auto;z-index:40;color:#FFF6EE;transition:background-color .35s,color .35s}
@@ -453,7 +455,9 @@ footer{background:#B57456;color:#FFFFFF;padding:72px 0 0;font-size:14px}
   /* Tighter gap between the OTA badges and Instagram */
   .reviews{padding-bottom:44px}
   .ig{padding-top:52px}
-  .f-by{display:block;margin-top:8px;font-size:14px;font-weight:500;color:var(--ink)}
+  .f-bottom>span{font-size:16px}
+  .f-by{display:block;margin-top:6px;font-size:13px}
+  .f-by .credit{font-weight:700;text-decoration-thickness:1px;text-underline-offset:3px}
 }
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
@@ -792,7 +796,7 @@ footer{background:#B57456;color:#FFFFFF;padding:72px 0 0;font-size:14px}
     </div>
     <div class="f-bottom">
       <div class="f-ota"><span class="caps">Also on</span><a href="https://www.booking.com/hotel/pk/atlas-islamabad.html" target="_blank" rel="noopener" data-track="booking-listing"><picture><source media="(max-width:640px)" srcset="img/logo-booking-ink.png"><img src="img/logo-booking-cream.png" width="361" height="60" alt="Booking.com"></picture></a><a href="https://www.agoda.com/en-gb/atlas-hotel-h15915299/hotel/islamabad-pk.html" target="_blank" rel="noopener" data-track="agoda-listing"><picture><source media="(max-width:640px)" srcset="img/logo-agoda-ink.png"><img class="ag" src="img/logo-agoda-cream.png" width="188" height="96" alt="Agoda"></picture></a></div>
-      <span>© 2026 Atlas Grand Hotel<span class="f-dot"> · </span><span class="f-by">Website by <a class="ulink" href="https://www.aclanglobal.com" target="_blank" rel="noopener">AClan</a></span></span>
+      <span>© 2027 Atlas Grand Hotel<span class="f-dot"> · </span><span class="f-by">Website by <a class="credit" href="https://www.aclanglobal.com" target="_blank" rel="noopener">AClan Global</a></span></span>
     </div>
   </div>
 </footer>

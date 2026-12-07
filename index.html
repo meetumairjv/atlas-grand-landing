@@ -840,8 +840,20 @@ var WA_TEXT = {
   group: "Hi, I'd like a group rate for wedding guests at Atlas Grand Hotel.",
   corp:  "Hi, I have a corporate query for Atlas Grand Hotel. We're looking to book rooms for our company's guests."
 };
+/* Visitors who came from a Google ad: the ad click ID is in the link (gclid, gbraid, wbraid)
+   or, on a later visit, in the Google tag's _gcl_aw cookie. Their message says so, so front desk
+   can count bookings from Google. */
+var FROM_GOOGLE_AD = (function(){
+  try {
+    if (/[?&](gclid|gbraid|wbraid)=/.test(location.search)) { try { localStorage.setItem("ag_gads", Date.now()); } catch(e){} return true; }
+    var t = 0; try { t = +localStorage.getItem("ag_gads") || 0; } catch(e){}
+    if (t && Date.now() - t < 30*24*3600*1000) return true;
+    return /(^|;\s*)_gcl_(aw|gb)=/.test(document.cookie);
+  } catch(e) { return false; }
+})();
 document.querySelectorAll("[data-wa]").forEach(function(a){
   var t = WA_TEXT[a.dataset.wa].replace("{room}", a.dataset.room || "room");
+  if (FROM_GOOGLE_AD) t = t.replace(/^Hi, /, "Hi, I found you on Google. ");
   a.href = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(t);
   a.target = "_blank"; a.rel = "noopener";
 });

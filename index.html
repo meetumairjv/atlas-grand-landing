@@ -135,6 +135,7 @@ section{position:relative}
 .loc .label{color:#F8D9C4}.loc .label::before{background:#FFE2CF}
 .loc-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(24px,4vw,64px);align-items:center}
 .loc h2{margin:20px 0 22px}
+.h2-sub{display:block;font-size:.5em;line-height:1.25;margin-top:.35em;opacity:.8}
 .loc p.body{color:#F8DCCB}
 .places{list-style:none;margin:30px 0 34px;border-top:1px solid rgba(255,230,212,.35)}
 .places li{display:grid;grid-template-columns:28px 1fr auto;align-items:center;gap:10px;padding:14px 4px;border-bottom:1px solid rgba(255,230,212,.35);cursor:pointer;transition:background-color .25s,padding .25s}
@@ -310,9 +311,13 @@ section{position:relative}
 .scores{display:flex;justify-content:center;gap:clamp(24px,6vw,90px);margin:44px 0 56px;flex-wrap:wrap}
 .scores b{display:block;font:500 clamp(48px,5vw,72px)/1 var(--serif);color:var(--terra)}
 .scores span{font-size:14px;color:var(--muted)}
-.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,48px);text-align:left}
-.quote p{font:500 clamp(22px,1.9vw,27px)/1.3 var(--serif);margin-bottom:16px}
-.quote cite{font-style:normal;color:var(--muted);font-size:14px}
+.quotes{columns:3;column-gap:22px;text-align:left}
+.quote{break-inside:avoid;display:inline-block;width:100%;margin:0 0 22px;padding:26px 26px 22px;background:#fff;border:1px solid rgba(59,39,33,.08);border-radius:4px}
+.quote .stars{display:block;color:var(--terra);font-size:13px;letter-spacing:3px;margin-bottom:12px}
+.quote p{font:500 clamp(19px,1.45vw,22px)/1.36 var(--serif);margin-bottom:16px}
+.quote cite{font-style:normal;color:var(--muted);font-size:14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.quote .src{font-size:10px;letter-spacing:.14em;text-transform:uppercase;padding:3px 8px;border-radius:20px;border:1px solid rgba(59,39,33,.15);color:var(--ink)}
+.rev-all{margin-top:26px}
 .listed{display:flex;justify-content:center;align-items:center;gap:14px 18px;margin-top:64px;flex-wrap:wrap}
 .listed .caps{font-size:12px;color:var(--muted);margin-right:6px}
 .ota{text-decoration:none;display:inline-flex;align-items:center;justify-content:center;width:210px;height:68px;background:#FFFDFB;border:1px solid var(--line);border-radius:999px;transition:transform .25s,box-shadow .25s}
@@ -441,6 +446,11 @@ footer{background:#B57456;color:#FFFFFF;padding:72px 0 0;font-size:14px}
   .intro-photos .f2{grid-column:1;grid-row:1}
   /* 8. Hero text clears the WhatsApp / Call bar */
   .hero-foot{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+  /* Reviews: swipeable row on phones */
+  .quotes{columns:auto;display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(50% - 50vw);padding:0 20px 6px;scroll-padding:0 20px;scrollbar-width:none}
+  .quotes::-webkit-scrollbar{display:none}
+  .quote{flex:0 0 84%;scroll-snap-align:start;margin:0}
+  .scores{gap:22px 28px}
   /* ---- Mobile set 2 ---- */
   /* Hero: no small name at the top, logo block starts near the top, slow zoom in only (20% faster) */
   .nav:not(.solid) .mark{opacity:0}
@@ -527,7 +537,7 @@ footer{background:#B57456;color:#FFFFFF;padding:72px 0 0;font-size:14px}
     <div class="wrap loc-grid">
       <div class="rv">
         <p class="caps label">The location</p>
-        <h2>Islamabad, minutes in every direction</h2>
+        <h2>Centrally located in Islamabad.<span class="h2-sub">Minutes from everywhere.</span></h2>
         <p class="body">We sit in the middle of F-7, with the Margalla Hills behind us, Faisal Mosque to the west and Parliament to the east. <span class="desk-copy">Drag the map to look around, or tap a place to see the way. </span>Drive times are from our door, by Google Maps.</p>
         <p class="caps places-hint">Tap a place to find its distance from Atlas Grand</p>
         <ol class="places" id="places">
@@ -733,12 +743,23 @@ footer{background:#B57456;color:#FFFFFF;padding:72px 0 0;font-size:14px}
         <div><b>8.7</b><span>Staff</span></div>
         <div><b>8.3</b><span>Cleanliness</span></div>
         <div><b>8.0</b><span>Overall, 256 reviews</span></div>
+        <div><b>826</b><span>Reviews on Google</span></div>
       </div>
-      <div class="quotes">
-        <blockquote class="quote rv"><p>"The room was clean, well-furnished, and thoughtfully designed to provide comfort."</p><cite>Akram, Pakistan · Booking.com</cite></blockquote>
-        <blockquote class="quote rv"><p>"A great combination of wonderful decoration and comfortable bedrooms."</p><cite>M. Showkat · Google</cite></blockquote>
-        <blockquote class="quote rv"><p>"Excellent location. The staff was very cooperative and supportive."</p><cite>Farzana, Saudi Arabia · Booking.com</cite></blockquote>
+      <div class="quotes rv">
+        <blockquote class="quote"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><p>"They recently renovated their rooms and the place now genuinely meets the standard of a 5 star hotel in terms of cleanliness and the quality of the room itself."</p><cite>Osama Z.<span class="src src-g">Google</span></cite></blockquote>
+        <blockquote class="quote"><p>"The room was clean, well-furnished, and thoughtfully designed to provide comfort."</p><cite>Akram, Pakistan<span class="src src-b">Booking.com</span></cite></blockquote>
+        <blockquote class="quote"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><p>"A great combination of wonderful decoration and comfortable bedrooms. The quiet environment around the hotel washes away the fatigue of the whole day."</p><cite>M. Showkat<span class="src src-g">Google</span></cite></blockquote>
+        <blockquote class="quote"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><p>"Excellent location and superb value for money. The room was clean, and the staff were incredibly helpful. Highly recommended for business travelers!"</p><cite>Umair A.<span class="src src-g">Google</span></cite></blockquote>
+        <blockquote class="quote"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><p>"The bedding was superb, felt very luxurious! Excellent location close to all the F-7 amenities. A hidden gem in Islamabad for both comfort and convenience."</p><cite>Shahroz A.<span class="src src-g">Google</span></cite></blockquote>
+        <blockquote class="quote"><p>"Excellent location. The staff was very cooperative and supportive."</p><cite>Farzana, Saudi Arabia<span class="src src-b">Booking.com</span></cite></blockquote>
+        <blockquote class="quote"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><p>"I had a wonderful experience at Atlas Grand Hotel. The atmosphere was pleasant, and the service was excellent."</p><cite>Samia S.<span class="src src-g">Google</span></cite></blockquote>
+        <blockquote class="quote"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><p>"The room was big, well-designed, and spotlessly clean. The bed was really comfy, ensuring a restful night's sleep."</p><cite>Filza A.<span class="src src-g">Google</span></cite></blockquote>
+        <blockquote class="quote"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><p>"One of the best hotels in Islamabad… right in the middle of the city. Great location. Great service."</p><cite>Raheel S.<span class="src src-g">Google</span></cite></blockquote>
+        <blockquote class="quote"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><p>"Atlas Hotel stands out for its cleanliness and professionalism. The environment is calm, and the quality of service is impressive."</p><cite>Khubaib K.<span class="src src-g">Google</span></cite></blockquote>
+        <blockquote class="quote"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><p>"We the group of 11 members stayed there for 5 days and not even for a single moment we had any problem. Highly recommended."</p><cite>Talha K.<span class="src src-g">Google</span></cite></blockquote>
+        <blockquote class="quote"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><p>"The overall experience was very good, with a comfortable environment, clean rooms, and friendly staff. The hospitality and service were impressive."</p><cite>Syed Akash H.<span class="src src-g">Google</span></cite></blockquote>
       </div>
+      <a class="btn btn-line rev-all" href="https://www.google.com/maps/place/Atlas+Grand+Hotel/@33.7185904,73.0541326,17z/data=!4m8!3m7!1s0x38dfbfa6ef9eb559:0xfa9c4762f319c038!8m2!3d33.7185904!4d73.0541326!9m1!1b1" target="_blank" rel="noopener" data-track="google-reviews">Read all 826 reviews on Google</a>
       <div class="listed rv">
         <span class="caps">Also listed on</span>
         <a class="ota" href="https://www.booking.com/hotel/pk/atlas-islamabad.html" target="_blank" rel="noopener" data-track="booking-listing"><img src="img/logo-booking.png" width="361" height="60" alt="Booking.com"></a>
